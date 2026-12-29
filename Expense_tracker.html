@@ -1,0 +1,3171 @@
+<!DOCTYPE html>
+<html lang="gu" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="મારો હિસાબ">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Cpath d='M48 32v-8H18a4 4 0 0 1 0-8h26v8M14 20v24a4 4 0 0 0 4 4h30v-8M42 32a4 4 0 0 0 0 8h8v-8Z' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <title>મારો હિસાબ Pro - ૧૦૦% ઓફલાઇન ફાઇનાન્સ ટ્રેકર</title>
+    <style>
+        /* ==================== DESIGN TOKENS & THEMES ==================== */
+        :root {
+            --bg-body: #f4f6f9;
+            --bg-card: #ffffff;
+            --bg-muted: #f8fafc;
+            --bg-subtle: #f1f5f9;
+            --text-main: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --border-light: #f1f5f9;
+            --brand-50: #eef2ff;
+            --brand-100: #e0e7ff;
+            --brand-600: #4f46e5;
+            --brand-700: #4338ca;
+            --emerald-50: #ecfdf5;
+            --emerald-100: #d1fae5;
+            --emerald-600: #059669;
+            --emerald-700: #047857;
+            --rose-50: #fff1f2;
+            --rose-100: #ffe4e6;
+            --rose-200: #fecdd3;
+            --rose-600: #e11d48;
+            --rose-700: #be123c;
+            --blue-50: #eff6ff;
+            --blue-600: #2563eb;
+            --purple-50: #faf5ff;
+            --purple-600: #9333ea;
+            --amber-50: #fffbeb;
+            --amber-100: #fef3c7;
+            --amber-600: #d97706;
+            --amber-700: #b45309;
+            --wa-green: #16a34a;
+            --shadow-card: 0 4px 18px -2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.03);
+            --shadow-lg: 0 12px 28px -6px rgba(15, 23, 42, 0.18);
+            --radius-xl: 12px;
+            --radius-2xl: 16px;
+            --radius-3xl: 22px;
+        }
+
+        [data-theme="dark"] {
+            --bg-body: #0b1120;
+            --bg-card: #111827;
+            --bg-muted: #1e293b;
+            --bg-subtle: #1f2937;
+            --text-main: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --border-light: #1e293b;
+            --brand-50: rgba(99, 102, 241, 0.16);
+            --brand-100: rgba(99, 102, 241, 0.25);
+            --emerald-50: rgba(16, 185, 129, 0.15);
+            --emerald-100: rgba(16, 185, 129, 0.22);
+            --rose-50: rgba(244, 63, 94, 0.14);
+            --rose-100: rgba(244, 63, 94, 0.22);
+            --rose-200: rgba(244, 63, 94, 0.35);
+            --blue-50: rgba(59, 130, 246, 0.16);
+            --purple-50: rgba(168, 85, 247, 0.16);
+            --amber-50: rgba(245, 158, 11, 0.15);
+            --amber-100: rgba(245, 158, 11, 0.22);
+            --shadow-card: 0 4px 18px -2px rgba(0, 0, 0, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Noto Sans Gujarati', 'Shruti', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 84px;
+            line-height: 1.5;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        button, input, select { font-family: inherit; }
+        button { cursor: pointer; border: none; background: none; color: inherit; }
+
+        .icon { width: 18px; height: 18px; display: inline-block; vertical-align: middle; flex-shrink: 0; }
+        .icon-sm { width: 15px; height: 15px; }
+        .icon-lg { width: 22px; height: 22px; }
+
+        /* ==================== HEADER ==================== */
+        header {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 30;
+        }
+
+        .header-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 14px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .brand-wrap { display: flex; align-items: center; gap: 10px; }
+
+        .brand-logo {
+            width: 38px; height: 38px; border-radius: 12px;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: #fff; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+        }
+
+        .brand-title { font-size: 17px; font-weight: 700; line-height: 1.2; }
+        .brand-sub { font-size: 11px; color: var(--text-muted); display: flex; align-items: center; gap: 5px; }
+        .offline-dot { width: 7px; height: 7px; background: var(--emerald-600); border-radius: 50%; display: inline-block; }
+
+        .desktop-nav {
+            display: none;
+            align-items: center;
+            gap: 4px;
+            background: var(--bg-subtle);
+            padding: 4px;
+            border-radius: 12px;
+        }
+
+        .nav-btn-desktop {
+            padding: 8px 13px; border-radius: 9px; font-size: 13px; font-weight: 600;
+            color: var(--text-secondary); display: flex; align-items: center; gap: 6px;
+            transition: all 0.2s;
+        }
+        .nav-btn-desktop:hover { color: var(--text-main); }
+        .nav-btn-desktop.active {
+            background: var(--bg-card); color: var(--brand-600);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+
+        .header-actions { display: flex; align-items: center; gap: 3px; }
+
+        .icon-btn {
+            width: 36px; height: 36px; border-radius: 10px;
+            color: var(--text-muted); display: flex; align-items: center; justify-content: center;
+            transition: background 0.15s, color 0.15s;
+        }
+        .icon-btn:hover { background: var(--bg-subtle); color: var(--brand-600); }
+        .icon-btn.active-state { background: var(--brand-50); color: var(--brand-600); }
+        .icon-btn.danger:hover { background: var(--rose-50); color: var(--rose-600); }
+
+        /* ==================== MAIN & TABS ==================== */
+        main {
+            max-width: 1140px; width: 100%;
+            margin: 0 auto; padding: 18px 14px 0; flex: 1;
+        }
+
+        .tab-content { display: none; flex-direction: column; gap: 18px; animation: fadeIn 0.2s ease-out; }
+        .tab-content.active { display: flex; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==================== CARDS & HERO ==================== */
+        .hero-card {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #4338ca 100%);
+            border-radius: var(--radius-3xl); padding: 22px; color: #fff;
+            box-shadow: var(--shadow-lg); position: relative; overflow: hidden;
+        }
+
+        .hero-inner { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 16px; }
+        .hero-label { color: #c7d2fe; font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 7px; }
+        .hero-amount { font-size: 34px; font-weight: 700; margin-top: 4px; letter-spacing: -0.5px; }
+        .hero-formula { font-size: 11px; color: rgba(199, 210, 254, 0.8); margin-top: 4px; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+        .card {
+            background: var(--bg-card); border-radius: var(--radius-2xl);
+            padding: 16px; box-shadow: var(--shadow-card);
+            border: 1px solid var(--border-light);
+        }
+
+        /* ==================== BUTTONS ==================== */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+            padding: 9px 14px; border-radius: 11px; font-size: 13px; font-weight: 600;
+            transition: opacity 0.15s, transform 0.1s, background 0.15s;
+        }
+        .btn:active { transform: scale(0.97); }
+        .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 9px; }
+        .btn-glass { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.16); }
+        .btn-glass:hover { background: rgba(255,255,255,0.24); }
+        .btn-emerald { background: var(--emerald-600); color: #fff; }
+        .btn-emerald:hover { background: var(--emerald-700); }
+        .btn-brand { background: var(--brand-600); color: #fff; }
+        .btn-brand:hover { background: var(--brand-700); }
+        .btn-blue { background: var(--blue-600); color: #fff; }
+        .btn-purple { background: var(--purple-600); color: #fff; }
+        .btn-rose { background: var(--rose-600); color: #fff; }
+        .btn-rose:hover { background: var(--rose-700); }
+        .btn-wa { background: var(--wa-green); color: #fff; }
+        .btn-wa:hover { opacity: 0.9; }
+        .btn-dark { background: #0f172a; color: #fff; }
+        [data-theme="dark"] .btn-dark { background: var(--brand-600); }
+        .btn-soft { background: var(--bg-subtle); color: var(--text-secondary); }
+        .btn-soft:hover { opacity: 0.85; }
+        .btn-soft-rose { background: var(--rose-50); color: var(--rose-600); }
+        .btn-soft-brand { background: var(--brand-50); color: var(--brand-600); }
+        .btn-full { width: 100%; padding: 12px 16px; }
+
+        /* ==================== GRIDS & STATS ==================== */
+        .summary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .stat-card { cursor: pointer; transition: border-color 0.2s, transform 0.15s; }
+        .stat-card:hover { border-color: var(--brand-100); transform: translateY(-1px); }
+        .stat-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+        .stat-label { font-size: 12px; font-weight: 500; color: var(--text-muted); }
+        .stat-icon { width: 32px; height: 32px; border-radius: 9px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .stat-value { font-size: 19px; font-weight: 700; margin-top: 8px; }
+        .stat-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+        .bg-blue-soft { background: var(--blue-50); color: var(--blue-600); }
+        .bg-purple-soft { background: var(--purple-50); color: var(--purple-600); }
+        .bg-emerald-soft { background: var(--emerald-50); color: var(--emerald-600); }
+        .bg-rose-soft { background: var(--rose-50); color: var(--rose-600); }
+        .bg-amber-soft { background: var(--amber-100); color: var(--amber-600); }
+        .bg-slate-soft { background: var(--bg-subtle); color: var(--text-muted); }
+
+        .text-emerald { color: var(--emerald-600); }
+        .text-rose { color: var(--rose-600); }
+        .text-blue { color: var(--blue-600); }
+        .text-purple { color: var(--purple-600); }
+        .text-amber { color: var(--amber-600); }
+
+        .dash-bottom-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+        .cards-2col { display: grid; grid-template-columns: 1fr; gap: 14px; }
+        .cards-3col { display: grid; grid-template-columns: 1fr; gap: 14px; }
+
+        .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 10px; }
+        .section-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 7px; }
+        .link-btn { font-size: 12px; font-weight: 600; color: var(--brand-600); }
+
+        .stack-sm { display: flex; flex-direction: column; gap: 10px; }
+
+        /* ==================== ROWS, BADGES & PROGRESS ==================== */
+        .alert-row {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 11px 13px; border-radius: 12px;
+            background: var(--bg-muted); border: 1px solid var(--border-light); gap: 10px;
+        }
+        .alert-row.overdue { background: var(--rose-50); border-color: var(--rose-200); }
+        .row-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .avatar-circle { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .item-title { font-size: 14px; font-weight: 700; }
+        .item-meta { font-size: 12px; color: var(--text-muted); }
+        .item-meta.danger { color: var(--rose-600); font-weight: 600; }
+        .row-right { text-align: right; flex-shrink: 0; }
+
+        .badge {
+            display: inline-flex; align-items: center; gap: 4px;
+            font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+        }
+        .badge-emerald { background: var(--emerald-50); color: var(--emerald-600); }
+        .badge-rose { background: var(--rose-50); color: var(--rose-600); }
+        .badge-rose-strong { background: var(--rose-100); color: var(--rose-600); }
+        .badge-amber { background: var(--amber-50); color: var(--amber-600); }
+        .badge-purple { background: var(--purple-50); color: var(--purple-600); }
+        .badge-slate { background: var(--bg-subtle); color: var(--text-secondary); }
+
+        .progress-track {
+            width: 100%; height: 6px; background: var(--bg-subtle);
+            border-radius: 999px; overflow: hidden; margin-top: 6px;
+        }
+        .progress-fill { height: 100%; background: var(--emerald-600); border-radius: 999px; transition: width 0.3s; }
+
+        /* ==================== SEARCH & FILTERS ==================== */
+        .toolbar { display: flex; flex-direction: column; gap: 10px; }
+        .search-wrap { position: relative; flex: 1; }
+        .search-wrap svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
+        .search-input {
+            width: 100%; padding: 10px 12px 10px 38px;
+            border-radius: 12px; border: 1px solid var(--border-color);
+            background: var(--bg-card); color: var(--text-main); font-size: 13px; outline: none;
+        }
+        .search-input:focus { border-color: var(--brand-600); }
+
+        .filter-bar { display: flex; align-items: center; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+        .filter-bar::-webkit-scrollbar { display: none; }
+        .filter-btn {
+            padding: 7px 13px; border-radius: 10px; font-size: 12px; font-weight: 600;
+            white-space: nowrap; background: var(--bg-card); color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+        }
+        .filter-btn.active { background: var(--brand-600); color: #fff; border-color: var(--brand-600); }
+
+        /* ==================== UDHAAR & IPO CARDS ==================== */
+        .page-banner { display: flex; flex-direction: column; gap: 12px; }
+        .page-banner h2 { font-size: 18px; font-weight: 700; }
+        .page-banner p { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+        .udhaar-card { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+        .udhaar-card.settled { opacity: 0.76; }
+        .udhaar-card.overdue { border-color: var(--rose-200); }
+        .udhaar-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+        .badge-group { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+        .line-through { text-decoration: line-through; color: var(--text-muted); }
+
+        .info-strip {
+            display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between;
+            font-size: 12px; color: var(--text-muted);
+            background: var(--bg-muted); padding: 8px 11px; border-radius: 10px;
+        }
+
+        .card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+        /* ==================== ACCOUNTS ==================== */
+        .acc-card {
+            border: 1px solid var(--border-light); background: var(--bg-muted);
+            border-radius: 14px; padding: 14px;
+            display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        }
+        .acc-card.inv { background: var(--purple-50); }
+        .acc-actions { display: flex; flex-direction: column; gap: 3px; }
+
+        /* ==================== CHART & TRANSACTIONS ==================== */
+        .chart-wrap { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+        .chart-legend { width: 100%; display: flex; flex-direction: column; gap: 8px; }
+        .legend-row { display: flex; align-items: center; justify-content: space-between; font-size: 12px; }
+        .legend-left { display: flex; align-items: center; gap: 8px; }
+        .legend-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+
+        .tx-summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        .tx-list { padding: 0; overflow: hidden; }
+        .tx-row {
+            padding: 13px 15px; display: flex; align-items: center; justify-content: space-between;
+            gap: 10px; border-bottom: 1px solid var(--border-light);
+        }
+        .tx-row:last-child { border-bottom: none; }
+
+        .empty-state { text-align: center; padding: 30px 14px; color: var(--text-muted); font-size: 13px; }
+
+        /* ==================== MOBILE BOTTOM NAV ==================== */
+        .mobile-nav {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            background: var(--bg-card); border-top: 1px solid var(--border-color);
+            z-index: 40; display: flex; align-items: center; justify-content: space-around;
+            padding: 7px 4px; box-shadow: 0 -4px 15px rgba(0,0,0,0.05);
+        }
+        .nav-btn-mobile {
+            display: flex; flex-direction: column; align-items: center; gap: 3px;
+            padding: 5px 8px; border-radius: 11px; color: var(--text-muted);
+            font-size: 11px; font-weight: 600;
+        }
+        .nav-btn-mobile.active { color: var(--brand-600); background: var(--brand-50); }
+
+        /* ==================== MODALS ==================== */
+        .modal-backdrop {
+            position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6);
+            z-index: 50; display: none; align-items: center; justify-content: center; padding: 14px;
+        }
+        .modal-backdrop.open { display: flex; }
+
+        .modal-box {
+            background: var(--bg-card); color: var(--text-main);
+            border-radius: var(--radius-3xl); width: 100%; max-width: 440px;
+            padding: 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            max-height: 90vh; overflow-y: auto; border: 1px solid var(--border-color);
+        }
+
+        .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+        .modal-title { font-size: 17px; font-weight: 700; }
+        .close-btn {
+            width: 30px; height: 30px; border-radius: 50%; background: var(--bg-subtle);
+            color: var(--text-muted); display: flex; align-items: center; justify-content: center;
+        }
+
+        .form-stack { display: flex; flex-direction: column; gap: 13px; }
+        .form-label { display: block; font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 4px; }
+        .form-input {
+            width: 100%; padding: 10px 12px; border-radius: 10px;
+            border: 1px solid var(--border-color); font-size: 14px;
+            color: var(--text-main); background: var(--bg-muted); outline: none;
+        }
+        .form-input:focus { border-color: var(--brand-600); }
+        .form-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+
+        .radio-toggle {
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px;
+            background: var(--bg-subtle); padding: 4px; border-radius: 12px;
+        }
+        .radio-toggle label { cursor: pointer; }
+        .radio-toggle input { display: none; }
+        .radio-pill {
+            padding: 8px; text-align: center; border-radius: 9px;
+            font-size: 13px; font-weight: 600; color: var(--text-secondary);
+        }
+        .radio-toggle input[value="given"]:checked + .radio-pill,
+        .radio-toggle input[value="income"]:checked + .radio-pill { background: var(--emerald-600); color: #fff; }
+        .radio-toggle input[value="taken"]:checked + .radio-pill,
+        .radio-toggle input[value="expense"]:checked + .radio-pill { background: var(--rose-600); color: #fff; }
+
+        /* ==================== PIN LOCK OVERLAY ==================== */
+        .pin-overlay {
+            position: fixed; inset: 0; z-index: 100;
+            background: linear-gradient(145deg, #0f172a, #1e1b4b);
+            color: #fff; display: none; flex-direction: column;
+            align-items: center; justify-content: center; padding: 24px;
+        }
+        .pin-overlay.active { display: flex; }
+        .pin-dots { display: flex; gap: 14px; margin: 22px 0 28px; }
+        .pin-dot {
+            width: 16px; height: 16px; border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.4); transition: all 0.15s;
+        }
+        .pin-dot.filled { background: #fff; border-color: #fff; transform: scale(1.1); }
+        .pin-dot.error { border-color: #fb7185; background: #fb7185; }
+        .pin-pad { display: grid; grid-template-columns: repeat(3, 68px); gap: 14px; }
+        .pin-key {
+            width: 68px; height: 68px; border-radius: 50%;
+            background: rgba(255,255,255,0.12); color: #fff;
+            font-size: 22px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+            transition: background 0.15s;
+        }
+        .pin-key:active { background: rgba(255,255,255,0.28); }
+
+        /* ==================== TOAST ==================== */
+        .toast {
+            position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%) translateY(20px);
+            background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px;
+            font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none;
+            transition: all 0.25s; z-index: 120; box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+            border: 1px solid rgba(255,255,255,0.12);
+            max-width: 90vw; text-align: center;
+        }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        /* ==================== PRINT REPORT ==================== */
+        @media print {
+            header, .mobile-nav, .hero-actions, .toolbar, .filter-bar, .btn, .icon-btn, .card-actions, .acc-actions { display: none !important; }
+            body { background: #fff !important; color: #000 !important; padding: 0 !important; }
+            .card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; break-inside: avoid; }
+            .tab-content { display: flex !important; margin-bottom: 20px; }
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (min-width: 640px) {
+            .hero-card { padding: 28px; }
+            .hero-inner { flex-direction: row; align-items: center; justify-content: space-between; }
+            .hero-amount { font-size: 42px; }
+            .page-banner { flex-direction: row; align-items: center; justify-content: space-between; }
+            .toolbar { flex-direction: row; align-items: center; }
+            .cards-3col { grid-template-columns: repeat(2, 1fr); }
+            .chart-wrap { flex-direction: row; align-items: center; }
+        }
+
+        @media (min-width: 768px) {
+            body { padding-bottom: 32px; }
+            .desktop-nav { display: flex; }
+            .mobile-nav { display: none; }
+            .cards-2col { grid-template-columns: repeat(2, 1fr); }
+            .toast { bottom: 24px; }
+        }
+
+        @media (min-width: 1024px) {
+            .summary-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+            .dash-bottom-grid { grid-template-columns: 1.4fr 1fr; }
+            .cards-3col { grid-template-columns: repeat(3, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== PIN LOCK SCREEN ==================== -->
+    <div id="pin-overlay" class="pin-overlay">
+        <div class="brand-logo" style="width:54px; height:54px; border-radius:16px; margin-bottom:14px;">
+            <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <h2 data-i18n="pinLockedTitle" style="font-size:20px; font-weight:700;">મારો હિસાબ લોક છે</h2>
+        <p id="pin-msg" data-i18n="pinEnterMsg" style="font-size:13px; color:#cbd5e1; margin-top:4px;">તમારો ૪-અંકનો PIN દાખલ કરો</p>
+        <div class="pin-dots" id="pin-dots">
+            <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
+        </div>
+        <div class="pin-pad">
+            <button type="button" class="pin-key" onclick="pinPress('1')">1</button>
+            <button type="button" class="pin-key" onclick="pinPress('2')">2</button>
+            <button type="button" class="pin-key" onclick="pinPress('3')">3</button>
+            <button type="button" class="pin-key" onclick="pinPress('4')">4</button>
+            <button type="button" class="pin-key" onclick="pinPress('5')">5</button>
+            <button type="button" class="pin-key" onclick="pinPress('6')">6</button>
+            <button type="button" class="pin-key" onclick="pinPress('7')">7</button>
+            <button type="button" class="pin-key" onclick="pinPress('8')">8</button>
+            <button type="button" class="pin-key" onclick="pinPress('9')">9</button>
+            <button type="button" class="pin-key" data-i18n="clearBtn" style="font-size:14px;" onclick="pinClear()">સાફ</button>
+            <button type="button" class="pin-key" onclick="pinPress('0')">0</button>
+            <button type="button" class="pin-key" onclick="pinBack()">⌫</button>
+        </div>
+    </div>
+
+    <!-- ==================== HEADER ==================== -->
+    <header>
+        <div class="header-inner">
+            <div class="brand-wrap">
+                <div class="brand-logo">
+                    <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+                </div>
+                <div>
+                    <h1 class="brand-title" data-i18n="appName">મારો હિસાબ Pro</h1>
+                    <p class="brand-sub"><span class="offline-dot"></span><span data-i18n="offlineTag">૧૦૦% ઓફલાઇન એપ</span></p>
+                </div>
+            </div>
+
+            <!-- Desktop Navigation -->
+            <nav class="desktop-nav">
+                <button type="button" onclick="switchTab('dashboard')" data-tab="dashboard" data-i18n="navDashboard" class="nav-btn-desktop">ડેશબોર્ડ</button>
+                <button type="button" onclick="switchTab('udhaar')" data-tab="udhaar" data-i18n="navUdhaarFull" class="nav-btn-desktop">ઉછીના હિસાબ</button>
+                <button type="button" onclick="switchTab('ipo')" data-tab="ipo" data-i18n="navIpoFull" class="nav-btn-desktop">IPO ફંડ</button>
+                <button type="button" onclick="switchTab('accounts')" data-tab="accounts" data-i18n="navAccountsFull" class="nav-btn-desktop">બેંક & રોકાણ</button>
+                <button type="button" onclick="switchTab('transactions')" data-tab="transactions" data-i18n="navTxFull" class="nav-btn-desktop">આવક / ખર્ચ</button>
+            </nav>
+
+            <!-- Quick Utility Actions -->
+            <div class="header-actions">
+                <button type="button" id="btn-privacy" onclick="togglePrivacy()" data-i18n-title="titlePrivacy" title="રકમ છુપાવો / બતાવો" class="icon-btn">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+                <button type="button" id="btn-theme" onclick="toggleTheme()" data-i18n-title="titleTheme" title="ડાર્ક / લાઇટ મોડ" class="icon-btn">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                </button>
+                <button type="button" onclick="openSettingsModal()" data-i18n-title="titleSettings" title="સેટિંગ્સ, ભાષા, PIN & બેકઅપ" class="icon-btn">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main>
+        <!-- 1. DASHBOARD TAB -->
+        <section id="tab-dashboard" class="tab-content">
+            <div class="hero-card">
+                <div class="hero-inner">
+                    <div>
+                        <p class="hero-label" data-i18n="netWorthLabel">કુલ નેટ બચત (Net Worth)</p>
+                        <h2 id="dash-net-worth" class="hero-amount">₹0</h2>
+                        <p class="hero-formula" data-i18n="netWorthFormula">(બેંક + રોકાણ + IPO ફંડ + લેવાના) − આપવાના</p>
+                    </div>
+                    <div class="hero-actions">
+                        <button type="button" onclick="openUdhaarModal('given')" data-i18n="btnAddUdhaarShort" class="btn btn-glass">+ ઉછીના</button>
+                        <button type="button" onclick="openIpoModal()" data-i18n="btnAddIpoShort" class="btn btn-glass">+ IPO</button>
+                        <button type="button" onclick="openTxModal('income')" data-i18n="btnAddIncome" class="btn btn-emerald">+ આવક</button>
+                        <button type="button" onclick="openTxModal('expense')" data-i18n="btnAddExpense" class="btn btn-rose">+ ખર્ચ</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 Quick Stats -->
+            <div class="summary-grid">
+                <div onclick="switchTab('accounts')" class="card stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label" data-i18n="statBank">બેંક બેલેન્સ</span>
+                        <div class="stat-icon bg-blue-soft">🏦</div>
+                    </div>
+                    <p id="dash-bank-total" class="stat-value">₹0</p>
+                    <p id="dash-bank-count" class="stat-sub">0 ખાતા</p>
+                </div>
+
+                <div onclick="switchTab('ipo')" class="card stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label" data-i18n="statInv">રોકાણ & IPO ફંડ</span>
+                        <div class="stat-icon bg-purple-soft">📈</div>
+                    </div>
+                    <p id="dash-inv-total" class="stat-value">₹0</p>
+                    <p id="dash-inv-count" class="stat-sub">0 રોકાણ</p>
+                </div>
+
+                <div onclick="switchTab('udhaar')" class="card stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label" data-i18n="statReceive">લેવાના (બાકી)</span>
+                        <div class="stat-icon bg-emerald-soft">↓</div>
+                    </div>
+                    <p id="dash-receive-total" class="stat-value text-emerald">₹0</p>
+                    <p id="dash-receive-int" class="stat-sub">વ્યાજ સહિત</p>
+                </div>
+
+                <div onclick="switchTab('udhaar')" class="card stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label" data-i18n="statPay">આપવાના (બાકી)</span>
+                        <div class="stat-icon bg-rose-soft">↑</div>
+                    </div>
+                    <p id="dash-pay-total" class="stat-value text-rose">₹0</p>
+                    <p class="stat-sub" data-i18n="statBorrowedSub">ઉછીના લીધેલા</p>
+                </div>
+            </div>
+
+            <!-- Alerts + Monthly Expense Donut Chart -->
+            <div class="dash-bottom-grid">
+                <div class="stack-sm">
+                    <div id="dash-wa-reminders-card" class="card" style="display:none; border-color:var(--emerald-100);">
+                        <div class="section-header">
+                            <h3 class="section-title text-emerald" data-i18n="waDueTitle">💬 આજના WhatsApp રિમાઇન્ડર</h3>
+                            <span id="dash-wa-due-count" class="badge badge-emerald">0</span>
+                        </div>
+                        <div id="dash-wa-reminders-list" class="stack-sm"></div>
+                    </div>
+
+                    <div class="card">
+                        <div class="section-header">
+                            <h3 class="section-title" data-i18n="alertsTitle">🔔 રિટર્ન ડેટ એલર્ટ (યાદ અપાવનાર)</h3>
+                            <button type="button" onclick="switchTab('udhaar')" data-i18n="viewAll" class="link-btn">બધા જુઓ</button>
+                        </div>
+                        <div id="dash-alerts-list" class="stack-sm"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="section-header">
+                        <h3 class="section-title" data-i18n="chartTitle">📊 આ મહિનાના ખર્ચનો ગ્રાફ</h3>
+                        <button type="button" onclick="switchTab('transactions')" data-i18n="detailsBtn" class="link-btn">વિગત</button>
+                    </div>
+                    <div id="dash-chart-container" class="chart-wrap"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. UDHAAR TAB -->
+        <section id="tab-udhaar" class="tab-content">
+            <div class="card page-banner">
+                <div>
+                    <h2 data-i18n="udhaarBannerTitle">ઉછીના હિસાબ (અંશતઃ ચુકવણી, વ્યાજ & WhatsApp)</h2>
+                    <p data-i18n="udhaarBannerSub">હપ્તે-હપ્તે પૈસા જમા કરો, વ્યાજ ગણો અને એક ક્લિકમાં WhatsApp રિમાઇન્ડર મોકલો</p>
+                </div>
+                <button type="button" onclick="openUdhaarModal('given')" data-i18n="btnNewEntry" class="btn btn-brand">+ નવી એન્ટ્રી</button>
+            </div>
+
+            <div class="toolbar">
+                <div class="search-wrap">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="text" id="udhaar-search" oninput="renderUdhaar()" data-i18n-placeholder="searchUdhaarPh" placeholder="વ્યક્તિનું નામ અથવા નોંધ શોધો..." class="search-input">
+                </div>
+                <div class="filter-bar">
+                    <button type="button" onclick="setUdhaarFilter('all')" data-filter="all" data-i18n="filterAll" class="filter-btn udhaar-filter-btn">બધા</button>
+                    <button type="button" onclick="setUdhaarFilter('pending')" data-filter="pending" data-i18n="filterPending" class="filter-btn udhaar-filter-btn">બાકી</button>
+                    <button type="button" onclick="setUdhaarFilter('overdue')" data-filter="overdue" data-i18n="filterOverdue" class="filter-btn udhaar-filter-btn">મુદત વીતી</button>
+                    <button type="button" onclick="setUdhaarFilter('settled')" data-filter="settled" data-i18n="filterSettled" class="filter-btn udhaar-filter-btn">ચૂકતે</button>
+                </div>
+            </div>
+
+            <div id="udhaar-list" class="cards-2col"></div>
+        </section>
+
+        <!-- 3. IPO FUND TRACKER TAB -->
+        <section id="tab-ipo" class="tab-content">
+            <div class="card page-banner">
+                <div>
+                    <h2 data-i18n="ipoBannerTitle">IPO ફંડ ટ્રેકર (મલ્ટી-એકાઉન્ટ)</h2>
+                    <p data-i18n="ipoBannerSub">અલગ-અલગ વ્યક્તિને GPay થી આપેલા IPO ના પૈસા, પરત (₹0) અને રીઇન્વેસ્ટનો હિસાબ</p>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                    <button type="button" onclick="exportIpoCSV()" data-i18n="btnExportCSV" class="btn btn-soft btn-sm">📥 Excel (CSV)</button>
+                    <button type="button" onclick="openIpoModal()" data-i18n="btnAddIpo" class="btn btn-brand">+ નવો IPO ઉમેરો</button>
+                </div>
+            </div>
+
+            <div class="summary-grid" style="grid-template-columns: repeat(2, 1fr);">
+                <div class="card" style="padding:14px;">
+                    <p class="stat-label" data-i18n="ipoActiveTotalLbl">હાલ IPO માં રોકાયેલ (બાકી)</p>
+                    <p id="ipo-active-total" class="stat-value text-purple" style="font-size:20px;">₹0</p>
+                    <p id="ipo-active-count" class="stat-sub">0 એકાઉન્ટ બાકી</p>
+                </div>
+                <div class="card" style="padding:14px;">
+                    <p class="stat-label" data-i18n="ipoZeroCountLbl">પરત / રીઇન્વેસ્ટ (₹0 શૂન્ય)</p>
+                    <p id="ipo-zero-count" class="stat-value text-emerald" style="font-size:20px;">0</p>
+                    <p class="stat-sub" data-i18n="ipoZeroSub">પૂર્ણ થયેલ IPO હિસાબ</p>
+                </div>
+            </div>
+
+            <div id="ipo-person-summary-card" class="card" style="display:none; padding:13px 15px;">
+                <p style="font-size:12px; font-weight:700; color:var(--text-secondary); margin-bottom:8px;" data-i18n="ipoPersonSummaryLbl">👤 વ્યક્તિ મુજબ બાકી IPO રકમ:</p>
+                <div id="ipo-person-chips" class="filter-bar" style="flex-wrap:wrap;"></div>
+            </div>
+
+            <div class="toolbar">
+                <div class="search-wrap">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="text" id="ipo-search" oninput="renderIPO()" data-i18n-placeholder="searchIpoPh" placeholder="વ્યક્તિ અથવા IPO નું નામ શોધો..." class="search-input">
+                </div>
+                <div class="filter-bar">
+                    <button type="button" onclick="setIpoFilter('all')" data-ipofilter="all" data-i18n="filterAll" class="filter-btn ipo-filter-btn">બધા</button>
+                    <button type="button" onclick="setIpoFilter('active')" data-ipofilter="active" data-i18n="ipoFilterActive" class="filter-btn ipo-filter-btn">બાકી (ચાલુ)</button>
+                    <button type="button" onclick="setIpoFilter('returned')" data-ipofilter="returned" data-i18n="ipoFilterReturned" class="filter-btn ipo-filter-btn">પરત (₹0)</button>
+                    <button type="button" onclick="setIpoFilter('reinvested')" data-ipofilter="reinvested" data-i18n="ipoFilterReinvested" class="filter-btn ipo-filter-btn">રીઇન્વેસ્ટ (₹0)</button>
+                </div>
+            </div>
+
+            <div id="ipo-list" class="cards-2col"></div>
+        </section>
+
+        <!-- 4. ACCOUNTS & INVESTMENTS TAB -->
+        <section id="tab-accounts" class="tab-content">
+            <div class="card">
+                <div class="page-banner" style="margin-bottom:16px;">
+                    <div>
+                        <h2 data-i18n="bankSectionTitle">મારા બેંક અકાઉન્ટ</h2>
+                        <p data-i18n="bankSectionSub">આવક કે ખર્ચમાં બેંક પસંદ કરવાથી અહીં બેલેન્સ ઓટોમેટિક અપડેટ થશે</p>
+                    </div>
+                    <button type="button" onclick="openAccountModal('bank')" data-i18n="btnAddBank" class="btn btn-blue">+ બેંક ઉમેરો</button>
+                </div>
+                <div id="bank-list" class="cards-3col"></div>
+            </div>
+
+            <div class="card">
+                <div class="page-banner" style="margin-bottom:16px;">
+                    <div>
+                        <h2 data-i18n="invSectionTitle">રોકાણ / ઇન્વેસ્ટમેન્ટ (SIP, IPO, શેર)</h2>
+                        <p data-i18n="invSectionSub">તમારા તમામ રોકાણની હાલની કિંમત</p>
+                    </div>
+                    <button type="button" onclick="openAccountModal('investment')" data-i18n="btnAddInv" class="btn btn-purple">+ રોકાણ ઉમેરો</button>
+                </div>
+                <div id="investment-list" class="cards-3col"></div>
+            </div>
+        </section>
+
+        <!-- 5. INCOME & EXPENSES TAB -->
+        <section id="tab-transactions" class="tab-content">
+            <div class="card page-banner">
+                <div>
+                    <h2 data-i18n="txBannerTitle">આવક અને દૈનિક ખર્ચ</h2>
+                    <p data-i18n="txBannerSub">મહિના મુજબ રિપોર્ટ જુઓ, Excel (CSV) ડાઉનલોડ કરો અથવા PDF પ્રિન્ટ કરો</p>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                    <button type="button" onclick="openTxModal('income')" data-i18n="btnAddIncome" class="btn btn-emerald">+ આવક</button>
+                    <button type="button" onclick="openTxModal('expense')" data-i18n="btnAddExpense" class="btn btn-rose">+ ખર્ચ</button>
+                </div>
+            </div>
+
+            <div class="toolbar">
+                <input type="month" id="tx-month-filter" onchange="renderTransactions()" class="form-input" style="width:auto; min-width:155px; background:var(--bg-card);">
+                <div class="search-wrap">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="text" id="tx-search" oninput="renderTransactions()" data-i18n-placeholder="searchTxPh" placeholder="ખર્ચ કે આવક શોધો..." class="search-input">
+                </div>
+                <div style="display:flex; gap:6px;">
+                    <button type="button" onclick="exportCSV()" data-i18n="btnExportCSV" class="btn btn-soft btn-sm">📥 Excel (CSV)</button>
+                    <button type="button" onclick="window.print()" data-i18n="btnPrintPDF" class="btn btn-soft btn-sm">🖨️ PDF / પ્રિન્ટ</button>
+                </div>
+            </div>
+
+            <div class="tx-summary-grid">
+                <div class="card" style="padding:14px;">
+                    <p class="stat-label" data-i18n="monthlyInc">મહિનાની આવક</p>
+                    <p id="tx-month-inc" class="stat-value text-emerald" style="font-size:17px;">₹0</p>
+                </div>
+                <div class="card" style="padding:14px;">
+                    <p class="stat-label" data-i18n="monthlyExp">મહિનાનો ખર્ચ</p>
+                    <p id="tx-month-exp" class="stat-value text-rose" style="font-size:17px;">₹0</p>
+                </div>
+                <div class="card" style="padding:14px;">
+                    <p class="stat-label" data-i18n="netSavings">ચોખ્ખી બચત</p>
+                    <p id="tx-month-net" class="stat-value" style="font-size:17px;">₹0</p>
+                </div>
+            </div>
+
+            <div class="filter-bar">
+                <button type="button" onclick="setTxTypeFilter('all')" data-txfilter="all" data-i18n="txFilterAll" class="filter-btn tx-filter-btn">બધા વ્યવહાર</button>
+                <button type="button" onclick="setTxTypeFilter('expense')" data-txfilter="expense" data-i18n="txFilterExp" class="filter-btn tx-filter-btn">ફક્ત ખર્ચ</button>
+                <button type="button" onclick="setTxTypeFilter('income')" data-txfilter="income" data-i18n="txFilterInc" class="filter-btn tx-filter-btn">ફક્ત આવક</button>
+            </div>
+
+            <div id="tx-list" class="card tx-list"></div>
+        </section>
+    </main>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="mobile-nav">
+        <button type="button" onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn-mobile">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+            <span data-i18n="navDashboard">ડેશબોર્ડ</span>
+        </button>
+        <button type="button" onclick="switchTab('udhaar')" data-tab="udhaar" class="nav-btn-mobile">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
+            <span data-i18n="navUdhaarShort">ઉછીના</span>
+        </button>
+        <button type="button" onclick="switchTab('ipo')" data-tab="ipo" class="nav-btn-mobile">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            <span data-i18n="navIpoShort">IPO</span>
+        </button>
+        <button type="button" onclick="switchTab('accounts')" data-tab="accounts" class="nav-btn-mobile">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="12" x2="12" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>
+            <span data-i18n="navAccountsShort">બેંક/રોકાણ</span>
+        </button>
+        <button type="button" onclick="switchTab('transactions')" data-tab="transactions" class="nav-btn-mobile">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            <span data-i18n="navTxShort">આવક/ખર્ચ</span>
+        </button>
+    </nav>
+
+    <!-- ==================== MODALS ==================== -->
+
+    <!-- 1. Udhaar Modal -->
+    <div id="modal-udhaar" class="modal-backdrop">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="modal-udhaar-title" class="modal-title" data-i18n="modalUdhaarTitle">ઉછીના એન્ટ્રી ઉમેરો</h3>
+                <button type="button" onclick="closeModal('modal-udhaar')" class="close-btn">✕</button>
+            </div>
+            <form id="form-udhaar" onsubmit="saveUdhaar(event)" class="form-stack">
+                <input type="hidden" id="udhaar-edit-id" value="">
+                <div class="radio-toggle">
+                    <label><input type="radio" name="udhaarType" value="given" checked><div class="radio-pill" data-i18n="typeGiven">આપ્યા (લેવાના)</div></label>
+                    <label><input type="radio" name="udhaarType" value="taken"><div class="radio-pill" data-i18n="typeTaken">લીધા (આપવાના)</div></label>
+                </div>
+                <div style="display:flex; gap:8px;">
+                    <button type="button" onclick="pickPhoneContact()" data-i18n="btnPickContact" class="btn btn-soft-brand btn-sm" style="flex:1;">📇 કોન્ટેક્ટ લિસ્ટમાંથી લો</button>
+                    <button type="button" onclick="openContactsModal()" data-i18n="btnSavedContacts" class="btn btn-soft btn-sm">📋 સેવ / VCF</button>
+                </div>
+                <div class="form-grid-2">
+                    <div>
+                        <label class="form-label" data-i18n="lblPerson">વ્યક્તિનું નામ *</label>
+                        <input type="text" id="udhaar-person" required data-i18n-placeholder="phPerson" placeholder="દા.ત. રાજેશ પટેલ" class="form-input">
+                    </div>
+                    <div>
+                        <label class="form-label" data-i18n="lblPhone">મોબાઇલ નં. (WhatsApp)</label>
+                        <input type="tel" id="udhaar-phone" onblur="this.value=cleanPhoneNumber(this.value)" placeholder="9876543210" class="form-input">
+                    </div>
+                </div>
+                <div class="form-grid-2">
+                    <div>
+                        <label class="form-label" data-i18n="lblAmount">રકમ (₹) *</label>
+                        <input type="number" id="udhaar-amount" required min="1" step="any" placeholder="5000" class="form-input">
+                    </div>
+                    <div>
+                        <label class="form-label" data-i18n="lblInterest">માસિક વ્યાજ % (Optional)</label>
+                        <input type="number" id="udhaar-interest" min="0" max="100" step="0.1" value="0" placeholder="0" class="form-input">
+                    </div>
+                </div>
+                <div class="form-grid-2">
+                    <div>
+                        <label class="form-label" data-i18n="lblGivenDate">આપેલ તારીખ *</label>
+                        <input type="date" id="udhaar-date" required class="form-input">
+                    </div>
+                    <div>
+                        <label class="form-label" data-i18n="lblReturnDate">રિટર્ન ડેટ (Optional)</label>
+                        <input type="date" id="udhaar-return-date" class="form-input">
+                    </div>
+                </div>
+                <div>
+                    <label class="form-label" data-i18n="lblReminderFreq">WhatsApp રિમાઇન્ડર ફ્રિક્વન્સી (Optional)</label>
+                    <select id="udhaar-freq" class="form-input"></select>
+                </div>
+                <div>
+                    <label class="form-label" data-i18n="lblNotes">નોંધ (Optional)</label>
+                    <input type="text" id="udhaar-notes" data-i18n-placeholder="phUdhaarNote" placeholder="દા.ત. મેડિકલ ખર્ચ માટે" class="form-input">
+                </div>
+                <button type="submit" data-i18n="btnSave" class="btn btn-brand btn-full">સેવ કરો</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. Partial Payment Modal -->
+    <div id="modal-partial" class="modal-backdrop">
+        <div class="modal-box" style="max-width:380px;">
+            <div class="modal-header">
+                <h3 class="modal-title" data-i18n="modalPartialTitle">અંશતઃ ચુકવણી (હપ્તો ઉમેરો)</h3>
+                <button type="button" onclick="closeModal('modal-partial')" class="close-btn">✕</button>
+            </div>
+            <form id="form-partial" onsubmit="savePartialPayment(event)" class="form-stack">
+                <input type="hidden" id="partial-id">
+                <p id="partial-info" class="item-meta"></p>
+                <div>
+                    <label class="form-label" data-i18n="lblPartialAmt">મળેલ / ચૂકવેલ રકમ (₹) *</label>
+                    <input type="number" id="partial-amount" required min="1" step="any" class="form-input">
+                </div>
+                <div>
+                    <label class="form-label" data-i18n="lblDate">તારીખ *</label>
+                    <input type="date" id="partial-date" required class="form-input">
+                </div>
+                <button type="submit" data-i18n="btnSaveInstallment" class="btn btn-emerald btn-full">હપ્તો જમા કરો</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. Account / Investment Modal -->
+    <div id="modal-account" class="modal-backdrop">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="modal-account-title" class="modal-title">બેંક અકાઉન્ટ</h3>
+                <button type="button" onclick="closeModal('modal-account')" class="close-btn">✕</button>
+            </div>
+            <form id="form-account" onsubmit="saveAccount(event)" class="form-stack">
+                <input type="hidden" id="account-category" value="bank">
+                <input type="hidden" id="account-edit-id" value="">
+                <div>
+                    <label id="account-name-label" data-i18n="lblName" class="form-label">નામ *</label>
+                    <input type="text" id="account-name" required data-i18n-placeholder="phAccountName" placeholder="દા.ત. HDFC Bank / SIP" class="form-input">
+                </div>
+                <div>
+                    <label id="account-balance-label" data-i18n="lblBalance" class="form-label">બેલેન્સ (₹) *</label>
+                    <input type="number" id="account-balance" required min="0" step="any" class="form-input">
+                </div>
+                <button type="submit" data-i18n="btnSave" class="btn btn-dark btn-full">સેવ કરો</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 4. Income / Expense Modal -->
+    <div id="modal-tx" class="modal-backdrop">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="modal-tx-title" class="modal-title" data-i18n="modalTxTitle">નવી આવક / ખર્ચ નોંધો</h3>
+                <button type="button" onclick="closeModal('modal-tx')" class="close-btn">✕</button>
+            </div>
+            <form id="form-tx" onsubmit="saveTx(event)" class="form-stack">
+                <input type="hidden" id="tx-edit-id" value="">
+                <div class="radio-toggle">
+                    <label><input type="radio" name="txType" value="expense" checked onchange="updateTxCategoryOptions()"><div class="radio-pill" data-i18n="typeExpense">ખર્ચ (Expense)</div></label>
+                    <label><input type="radio" name="txType" value="income" onchange="updateTxCategoryOptions()"><div class="radio-pill" data-i18n="typeIncome">આવક (Income)</div></label>
+                </div>
+                <div>
+                    <label class="form-label" data-i18n="lblDetails">વિગત *</label>
+                    <input type="text" id="tx-title" required data-i18n-placeholder="phTxTitle" placeholder="દા.ત. પેટ્રોલ / પગાર / બિઝનેસ આવક" class="form-input">
+                </div>
+                <div class="form-grid-2">
+                    <div>
+                        <label class="form-label" data-i18n="lblAmount">રકમ (₹) *</label>
+                        <input type="number" id="tx-amount" required min="1" step="any" class="form-input">
+                    </div>
+                    <div>
+                        <label class="form-label" data-i18n="lblDate">તારીખ *</label>
+                        <input type="date" id="tx-date" required class="form-input">
+                    </div>
+                </div>
+                <div class="form-grid-2">
+                    <div>
+                        <label class="form-label" data-i18n="lblCategory">કેટેગરી</label>
+                        <select id="tx-category" class="form-input"></select>
+                    </div>
+                    <div>
+                        <label class="form-label" data-i18n="lblBankAuto">બેંક ખાતું (ઓટો અપડેટ)</label>
+                        <select id="tx-account" class="form-input"></select>
+                    </div>
+                </div>
+                <div>
+                    <label class="form-label" data-i18n="lblNotes">નોંધ (Optional)</label>
+                    <input type="text" id="tx-note" data-i18n-placeholder="phTxNote" placeholder="દા.ત. UPI / રોકડા" class="form-input">
+                </div>
+                <button type="submit" data-i18n="btnSave" class="btn btn-brand btn-full">સેવ કરો</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 5. Settings Modal -->
+    <div id="modal-settings" class="modal-backdrop">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 class="modal-title" data-i18n="modalSettingsTitle">સેટિંગ્સ, ભાષા, PIN & બેકઅપ</h3>
+                <button type="button" onclick="closeModal('modal-settings')" class="close-btn">✕</button>
+            </div>
+            <div class="form-stack">
+                <!-- Language Switcher -->
+                <div style="padding:12px; background:var(--bg-muted); border-radius:12px;">
+                    <p style="font-size:13px; font-weight:700; margin-bottom:8px;" data-i18n="langSectionTitle">🌐 ભાષા પસંદ કરો (Language)</p>
+                    <div class="form-grid-2">
+                        <button id="btn-lang-gu" type="button" onclick="setLanguage('gu')" class="btn btn-sm">ગુજરાતી</button>
+                        <button id="btn-lang-en" type="button" onclick="setLanguage('en')" class="btn btn-sm">English</button>
+                    </div>
+                </div>
+
+                <!-- PIN Lock Setup -->
+                <div style="padding:12px; background:var(--bg-muted); border-radius:12px;">
+                    <p style="font-size:13px; font-weight:700; margin-bottom:6px;" data-i18n="pinSectionTitle">🔐 ૪-અંકનો PIN લોક</p>
+                    <p id="pin-status-text" class="item-meta" style="margin-bottom:10px;">હાલ PIN લોક બંધ છે.</p>
+                    <div style="display:flex; gap:8px;">
+                        <input type="password" id="new-pin-input" maxlength="4" inputmode="numeric" data-i18n-placeholder="phNewPin" placeholder="નવો 4 અંકનો PIN" class="form-input" style="flex:1;">
+                        <button type="button" onclick="savePinSetting()" data-i18n="btnSetPin" class="btn btn-brand btn-sm">સેટ કરો</button>
+                    </div>
+                    <button type="button" id="btn-remove-pin" onclick="removePinSetting()" data-i18n="btnRemovePin" class="btn btn-soft-rose btn-sm" style="margin-top:8px; width:100%; display:none;">PIN લોક હટાવો</button>
+                </div>
+
+                <!-- Backup / Restore -->
+                <div style="padding:12px; background:var(--bg-muted); border-radius:12px; display:flex; flex-direction:column; gap:8px;">
+                    <p style="font-size:13px; font-weight:700;" data-i18n="backupSectionTitle">💾 ઓફલાઇન ડેટા બેકઅપ</p>
+                    <button type="button" onclick="exportBackup()" data-i18n="btnDownloadBackup" class="btn btn-dark btn-full btn-sm">બેકઅપ ડાઉનલોડ કરો (.json)</button>
+                    <label class="btn btn-soft btn-full btn-sm" style="cursor:pointer;">
+                        <span data-i18n="btnRestoreBackup">બેકઅપ રીસ્ટોર કરો (અપલોડ)</span>
+                        <input type="file" accept=".json" onchange="importBackup(event)" style="display:none;">
+                    </label>
+                </div>
+
+                <!-- Clean Start / Reset -->
+                <div style="padding:12px; background:var(--bg-muted); border-radius:12px; display:flex; flex-direction:column; gap:8px;">
+                    <p style="font-size:13px; font-weight:700;" data-i18n="dataManageTitle">🗂️ ડેટા મેનેજમેન્ટ</p>
+                    <button type="button" onclick="closeModal('modal-settings'); openClearAllModal();" data-i18n="btnClearAllData" class="btn btn-soft-brand btn-full btn-sm">
+                        🧹 ખાલી શરૂઆત કરો (₹0 થી શરૂ કરો)
+                    </button>
+                    <button type="button" onclick="closeModal('modal-settings'); openResetModal();" data-i18n="btnResetData" class="btn btn-soft-rose btn-full btn-sm">
+                        નમૂનાનો ડેટા પાછો લાવો (Reset)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. Custom Confirm Modal -->
+    <div id="modal-confirm" class="modal-backdrop">
+        <div class="modal-box" style="max-width:350px; text-align:center;">
+            <h3 id="confirm-title" class="modal-title">ખાતરી કરો</h3>
+            <p id="confirm-message" class="item-meta" style="margin-top:8px;">શું તમે ખરેખર આ ડિલીટ કરવા માંગો છો?</p>
+            <div class="form-grid-2" style="margin-top:18px;">
+                <button type="button" onclick="closeModal('modal-confirm')" data-i18n="btnCancel" class="btn btn-soft">રદ કરો</button>
+                <button type="button" id="confirm-action-btn" data-i18n="btnConfirmYes" class="btn btn-rose">હા, કરો</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. Contact Picker & VCF Import Modal -->
+    <div id="modal-contacts" class="modal-backdrop">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 class="modal-title" data-i18n="modalContactsTitle">📇 કોન્ટેક્ટ પસંદ કરો</h3>
+                <button type="button" onclick="closeModal('modal-contacts')" class="close-btn">✕</button>
+            </div>
+            <div class="form-stack">
+                <p class="item-meta" data-i18n="contactsHelpText">iPhone Safari માં Apple પ્રાઇવસીના કારણે સીધું કોન્ટેક્ટ લિસ્ટ ખૂલતું નથી. તમે અહીં .vcf ફાઇલ અપલોડ કરી શકો છો અથવા એકવાર ઉમેરેલા કોન્ટેક્ટ નીચેથી ૧ ક્લિકમાં પસંદ કરી શકો છો.</p>
+                <label class="btn btn-brand btn-full btn-sm" style="cursor:pointer;">
+                    <span data-i18n="btnImportVCF">📥 ફોન કોન્ટેક્ટ (.vcf) અપલોડ કરો</span>
+                    <input type="file" accept=".vcf,text/vcard" onchange="importVCF(event)" style="display:none;">
+                </label>
+                <div class="search-wrap">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="text" id="contact-search" oninput="renderContactsModal()" data-i18n-placeholder="phSearchContact" placeholder="નામ અથવા નંબર શોધો..." class="search-input">
+                </div>
+                <div id="contacts-modal-list" class="stack-sm" style="max-height:240px; overflow-y:auto;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 8. Add IPO Entry Modal -->
+    <div id="modal-ipo" class="modal-backdrop">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="modal-ipo-title" class="modal-title" data-i18n="modalIpoTitle">નવી IPO ફંડ એન્ટ્રી</h3>
+                <button type="button" onclick="closeModal('modal-ipo')" class="close-btn">✕</button>
+            </div>
+            <form id="form-ipo" onsubmit="saveIpo(event)" class="form-stack">
+                <input type="hidden" id="ipo-edit-id" value="">
+                <div>
+                    <label class="form-label" data-i18n="lblIpoPerson">વ્યક્તિ / એકાઉન્ટ હોલ્ડરનું નામ *</label>
+                    <input type="text" id="ipo-person" list="ipo-person-datalist" required data-i18n-placeholder="phIpoPerson" placeholder="દા.ત. રાહુલ પટેલ / મમ્મી એકાઉન્ટ" class="form-input">
+                    <datalist id="ipo-person-datalist"></datalist>
+                </div>
+                <div>
+                    <label class="form-label" data-i18n="lblIpoName">IPO નું નામ *</label>
+                    <input type="text" id="ipo-name" list="ipo-name-datalist" required data-i18n-placeholder="phIpoName" placeholder="દા.ત. Tata Tech / NTPC Green IPO" class="form-input">
+                    <datalist id="ipo-name-datalist"></datalist>
+                </div>
+                <div class="form-grid-2">
+                    <div>
+                        <label class="form-label" data-i18n="lblAmount">રકમ (₹) *</label>
+                        <input type="number" id="ipo-amount" required min="1" step="any" value="15000" class="form-input">
+                    </div>
+                    <div>
+                        <label class="form-label" data-i18n="lblGivenDate">આપેલ તારીખ *</label>
+                        <input type="date" id="ipo-date" required class="form-input">
+                    </div>
+                </div>
+                <div>
+                    <label class="form-label" data-i18n="lblNotes">નોંધ (Optional)</label>
+                    <input type="text" id="ipo-note" data-i18n-placeholder="phIpoNote" placeholder="દા.ત. GPay / PhonePe UPI" class="form-input">
+                </div>
+                <button type="submit" data-i18n="btnSave" class="btn btn-brand btn-full">સેવ કરો</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 9. IPO Return (Zero Out) Modal -->
+    <div id="modal-ipo-return" class="modal-backdrop">
+        <div class="modal-box" style="max-width:380px;">
+            <div class="modal-header">
+                <h3 class="modal-title" data-i18n="modalIpoReturnTitle">IPO પૈસા પરત આવ્યા (₹0 કરો)</h3>
+                <button type="button" onclick="closeModal('modal-ipo-return')" class="close-btn">✕</button>
+            </div>
+            <form id="form-ipo-return" onsubmit="saveIpoReturn(event)" class="form-stack">
+                <input type="hidden" id="ipo-return-id">
+                <p id="ipo-return-info" class="item-meta"></p>
+                <div>
+                    <label class="form-label" data-i18n="lblIpoReturnDate">પૈસા પરત આવ્યાની તારીખ *</label>
+                    <input type="date" id="ipo-return-date" required class="form-input">
+                </div>
+                <div>
+                    <label class="form-label" data-i18n="lblNotes">નોંધ (Optional)</label>
+                    <input type="text" id="ipo-return-note" data-i18n-placeholder="phIpoReturnNote" placeholder="દા.ત. GPay પરત આવ્યા / એલોટમેન્ટ નથી લાગ્યું" class="form-input">
+                </div>
+                <button type="submit" data-i18n="btnConfirmIpoReturn" class="btn btn-emerald btn-full">✓ પરત જમા કરો (IPO શૂન્ય કરો)</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 10. IPO Reinvest Modal -->
+    <div id="modal-ipo-reinvest" class="modal-backdrop">
+        <div class="modal-box" style="max-width:410px;">
+            <div class="modal-header">
+                <h3 class="modal-title" data-i18n="modalIpoReinvestTitle">🔁 આ જ પૈસા નવા IPO માં રીઇન્વેસ્ટ કરો</h3>
+                <button type="button" onclick="closeModal('modal-ipo-reinvest')" class="close-btn">✕</button>
+            </div>
+            <form id="form-ipo-reinvest" onsubmit="saveIpoReinvest(event)" class="form-stack">
+                <input type="hidden" id="ipo-reinvest-id">
+                <p id="ipo-reinvest-info" class="item-meta"></p>
+                <div>
+                    <label class="form-label" data-i18n="lblNewIpoName">નવા IPO નું નામ *</label>
+                    <input type="text" id="ipo-reinvest-name" list="ipo-name-datalist" required data-i18n-placeholder="phIpoName" placeholder="દા.ત. Swiggy / Bajaj Housing IPO" class="form-input">
+                </div>
+                <div class="form-grid-2">
+                    <div>
+                        <label class="form-label" data-i18n="lblAmount">રકમ (₹) *</label>
+                        <input type="number" id="ipo-reinvest-amount" required min="1" step="any" class="form-input">
+                    </div>
+                    <div>
+                        <label class="form-label" data-i18n="lblReinvestDate">રીઇન્વેસ્ટ તારીખ *</label>
+                        <input type="date" id="ipo-reinvest-date" required class="form-input">
+                    </div>
+                </div>
+                <button type="submit" data-i18n="btnConfirmReinvest" class="btn btn-purple btn-full">🔁 જૂનો IPO શૂન્ય કરી નવામાં રીઇન્વેસ્ટ કરો</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script>
+        /* ==================== TRANSLATIONS (GUJARATI & ENGLISH) ==================== */
+        const I18N = {
+            gu: {
+                pageTitle: 'મારો હિસાબ Pro - ૧૦૦% ઓફલાઇન ફાઇનાન્સ ટ્રેકર',
+                appName: 'મારો હિસાબ Pro',
+                offlineTag: '૧૦૦% ઓફલાઇન એપ',
+                pinLockedTitle: 'મારો હિસાબ લોક છે',
+                pinEnterMsg: 'તમારો ૪-અંકનો PIN દાખલ કરો',
+                pinWrongMsg: 'ખોટો PIN! ફરી પ્રયાસ કરો',
+                clearBtn: 'સાફ',
+                navDashboard: 'ડેશબોર્ડ',
+                navUdhaarFull: 'ઉછીના હિસાબ',
+                navUdhaarShort: 'ઉછીના',
+                navIpoFull: 'IPO ફંડ',
+                navIpoShort: 'IPO',
+                navAccountsFull: 'બેંક & રોકાણ',
+                navAccountsShort: 'બેંક/રોકાણ',
+                navTxFull: 'આવક / ખર્ચ',
+                navTxShort: 'આવક/ખર્ચ',
+                titlePrivacy: 'રકમ છુપાવો / બતાવો',
+                titleTheme: 'ડાર્ક / લાઇટ મોડ',
+                titleSettings: 'સેટિંગ્સ, ભાષા, PIN & બેકઅપ',
+                netWorthLabel: 'કુલ નેટ બચત (Net Worth)',
+                netWorthFormula: '(બેંક + રોકાણ + IPO ફંડ + લેવાના) − આપવાના',
+                btnAddUdhaarShort: '+ ઉછીના',
+                btnAddIpoShort: '+ IPO',
+                btnAddIncome: '+ આવક',
+                btnAddExpense: '+ ખર્ચ',
+                statBank: 'બેંક બેલેન્સ',
+                statInv: 'રોકાણ & IPO ફંડ',
+                statReceive: 'લેવાના (બાકી)',
+                statPay: 'આપવાના (બાકી)',
+                statBorrowedSub: 'ઉછીના લીધેલા',
+                bankCountSuffix: 'બેંક અકાઉન્ટ',
+                invCountSuffix: 'રોકાણ',
+                interestLabel: 'વ્યાજ:',
+                lentSub: 'ઉછીના આપેલા',
+                alertsTitle: '🔔 રિટર્ન ડેટ એલર્ટ (યાદ અપાવનાર)',
+                viewAll: 'બધા જુઓ',
+                chartTitle: '📊 આ મહિનાના ખર્ચનો ગ્રાફ',
+                detailsBtn: 'વિગત',
+                noPendingUdhaar: 'કોઈ બાકી ઉછીના હિસાબ નથી!',
+                overdueExcl: 'મુદત વીતી!',
+                returnPrefix: 'રિટર્ન:',
+                toReceiveBadge: 'લેવાના',
+                toPayBadge: 'આપવાના',
+                noMonthExp: 'આ મહિનામાં હજુ કોઈ ખર્ચ નથી.',
+                totalExpLabel: 'કુલ ખર્ચ',
+                udhaarBannerTitle: 'ઉછીના હિસાબ (અંશતઃ ચુકવણી, વ્યાજ & WhatsApp)',
+                udhaarBannerSub: 'હપ્તે-હપ્તે પૈસા જમા કરો, વ્યાજ ગણો અને એક ક્લિકમાં WhatsApp રિમાઇન્ડર મોકલો',
+                btnNewEntry: '+ નવી એન્ટ્રી',
+                searchUdhaarPh: 'વ્યક્તિનું નામ અથવા નોંધ શોધો...',
+                filterAll: 'બધા',
+                filterPending: 'બાકી',
+                filterOverdue: 'મુદત વીતી',
+                filterSettled: 'ચૂકતે',
+                noEntryFound: 'કોઈ એન્ટ્રી મળી નથી.',
+                typeGiven: 'આપ્યા (લેવાના)',
+                typeTaken: 'લીધા (આપવાના)',
+                badgeSettled: '✓ ચૂકતે',
+                badgeOverdue: 'મુદત વીતી',
+                badgePending: 'બાકી',
+                interestPctSuffix: '% વ્યાજ',
+                interestWord: 'વ્યાજ',
+                principalLbl: 'મૂળ:',
+                paidLbl: 'જમા:',
+                givenDateLbl: 'આપેલ:',
+                btnInstallment: '+ હપ્તો',
+                btnMarkPending: 'ફરી બાકી',
+                btnMarkSettled: '✓ પૂરા ચૂકતે',
+                bankSectionTitle: 'મારા બેંક અકાઉન્ટ',
+                bankSectionSub: 'આવક કે ખર્ચમાં બેંક પસંદ કરવાથી અહીં બેલેન્સ ઓટોમેટિક અપડેટ થશે',
+                btnAddBank: '+ બેંક ઉમેરો',
+                noBankMsg: 'કોઈ બેંક અકાઉન્ટ નથી.',
+                invSectionTitle: 'રોકાણ / ઇન્વેસ્ટમેન્ટ (SIP, IPO, શેર)',
+                invSectionSub: 'તમારા તમામ રોકાણની હાલની કિંમત',
+                btnAddInv: '+ રોકાણ ઉમેરો',
+                noInvMsg: 'કોઈ રોકાણ નથી.',
+                txBannerTitle: 'આવક અને દૈનિક ખર્ચ',
+                txBannerSub: 'મહિના મુજબ રિપોર્ટ જુઓ, Excel (CSV) ડાઉનલોડ કરો અથવા PDF પ્રિન્ટ કરો',
+                searchTxPh: 'ખર્ચ કે આવક શોધો...',
+                btnExportCSV: '📥 Excel (CSV)',
+                btnPrintPDF: '🖨️ PDF / પ્રિન્ટ',
+                monthlyInc: 'મહિનાની આવક',
+                monthlyExp: 'મહિનાનો ખર્ચ',
+                netSavings: 'ચોખ્ખી બચત',
+                txFilterAll: 'બધા વ્યવહાર',
+                txFilterExp: 'ફક્ત ખર્ચ',
+                txFilterInc: 'ફક્ત આવક',
+                noTxMsg: 'આ મહિનામાં કોઈ વ્યવહાર મળ્યો નથી.',
+                modalUdhaarTitle: 'ઉછીના એન્ટ્રી ઉમેરો',
+                lblPerson: 'વ્યક્તિનું નામ *',
+                phPerson: 'દા.ત. રાજેશ પટેલ',
+                lblPhone: 'મોબાઇલ નં. (WhatsApp)',
+                lblAmount: 'રકમ (₹) *',
+                lblInterest: 'માસિક વ્યાજ % (Optional)',
+                lblGivenDate: 'આપેલ તારીખ *',
+                lblReturnDate: 'રિટર્ન ડેટ (Optional)',
+                lblReminderFreq: 'WhatsApp રિમાઇન્ડર ફ્રિક્વન્સી (Optional)',
+                freqNone: 'બંધ (મેન્યુઅલ)',
+                freqDaily: 'દરરોજ (Daily)',
+                freq3Days: 'દર ૩ દિવસે (Every 3 Days)',
+                freqWeekly: 'દર અઠવાડિયે (Weekly)',
+                freqMonthly: 'દર મહિને (Monthly)',
+                noReturnDate: 'તારીખ નક્કી નથી',
+                waDueTitle: '💬 આજના WhatsApp રિમાઇન્ડર',
+                btnSendNow: 'WhatsApp મોકલો',
+                badgeDueToday: '🔔 આજે રિમાઇન્ડર',
+                lblNotes: 'નોંધ (Optional)',
+                phUdhaarNote: 'દા.ત. મેડિકલ ખર્ચ માટે',
+                btnSave: 'સેવ કરો',
+                modalPartialTitle: 'અંશતઃ ચુકવણી (હપ્તો ઉમેરો)',
+                lblPartialAmt: 'મળેલ / ચૂકવેલ રકમ (₹) *',
+                lblDate: 'તારીખ *',
+                btnSaveInstallment: 'હપ્તો જમા કરો',
+                remPrincipalLbl: 'બાકી મૂળ રકમ:',
+                newBankTitle: 'નવું બેંક અકાઉન્ટ',
+                newInvTitle: 'નવું રોકાણ',
+                updateBalTitle: 'બેલેન્સ અપડેટ કરો',
+                lblName: 'નામ *',
+                phAccountName: 'દા.ત. HDFC Bank / SIP',
+                lblBalance: 'બેલેન્સ (₹) *',
+                modalTxTitle: 'નવી આવક / ખર્ચ નોંધો',
+                typeExpense: 'ખર્ચ (Expense)',
+                typeIncome: 'આવક (Income)',
+                lblDetails: 'વિગત *',
+                phTxTitle: 'દા.ત. પેટ્રોલ / પગાર / બિઝનેસ આવક',
+                lblCategory: 'કેટેગરી',
+                lblBankAuto: 'બેંક ખાતું (ઓટો અપડેટ)',
+                cashNoBank: 'રોકડા / બેંક વગર',
+                phTxNote: 'દા.ત. UPI / રોકડા',
+                modalSettingsTitle: 'સેટિંગ્સ, ભાષા, PIN & બેકઅપ',
+                langSectionTitle: '🌐 ભાષા પસંદ કરો (Language)',
+                pinSectionTitle: '🔐 ૪-અંકનો PIN લોક',
+                pinOnMsg: 'PIN લોક ચાલુ છે. બદલવા માટે નવો ૪-અંકનો PIN નાખો.',
+                pinOffMsg: 'હાલ PIN લોક બંધ છે.',
+                phNewPin: 'નવો 4 અંકનો PIN',
+                btnSetPin: 'સેટ કરો',
+                btnRemovePin: 'PIN લોક હટાવો',
+                backupSectionTitle: '💾 ઓફલાઇન ડેટા બેકઅપ',
+                btnDownloadBackup: 'બેકઅપ ડાઉનલોડ કરો (.json)',
+                btnRestoreBackup: 'બેકઅપ રીસ્ટોર કરો (અપલોડ)',
+                dataManageTitle: '🗂️ ડેટા મેનેજમેન્ટ',
+                btnClearAllData: '🧹 ખાલી શરૂઆત કરો (₹0 થી શરૂ કરો)',
+                btnResetData: 'નમૂનાનો ડેટા પાછો લાવો (Reset)',
+                btnCancel: 'રદ કરો',
+                btnConfirmYes: 'હા, કરો',
+                deleteTitle: 'ડિલીટ કરો',
+                deleteMsg: 'શું તમે ખરેખર આ એન્ટ્રી ડિલીટ કરવા માંગો છો?',
+                resetTitle: 'ડેટા રીસેટ કરો',
+                resetMsg: 'બધો ડેટા સાફ કરીને ફરીથી નમૂનાનો ડેટા લાવવા માંગો છો?',
+                clearAllTitle: 'ખાલી શરૂઆત કરો (₹0)',
+                clearAllMsg: 'શું તમે બધો નમૂનાનો/જૂનો ડેટા સાફ કરીને એકદમ ખાલી (₹0) એપથી શરૂઆત કરવા માંગો છો?',
+                toastClearedAll: 'બધો ડેટા સાફ થઈ ગયો! હવે તમારો અસલી હિસાબ શરૂ કરો.',
+                toastDark: 'ડાર્ક મોડ ચાલુ થયો',
+                toastLight: 'લાઇટ મોડ ચાલુ થયો',
+                toastPrivacyOn: 'પ્રાઇવસી મોડ ચાલુ (રકમ છુપાઈ ગઈ)',
+                toastPrivacyOff: 'રકમ દેખાશે',
+                toastLangChanged: 'ભાષા ગુજરાતીમાં બદલાઈ ગઈ!',
+                toastPinInvalid: 'કૃપા કરીને ૪ અંકનો (0-9) PIN નાખો!',
+                toastPinSet: '૪-અંકનો PIN લોક સેટ થઈ ગયો!',
+                toastPinRemoved: 'PIN લોક હટાવી દેવામાં આવ્યો!',
+                toastUdhaarSaved: 'ઉછીના એન્ટ્રી સેવ થઈ!',
+                toastPartialSettled: 'પૂરી રકમ જમા થઈ (ચૂકતે)!',
+                toastPartialSaved: 'હપ્તો જમા થઈ ગયો!',
+                toastSettled: 'હિસાબ ચૂકતે થયો!',
+                toastPending: 'હિસાબ ફરી બાકી થયો!',
+                toastSaved: 'માહિતી સેવ થઈ!',
+                toastTxBankUpdated: 'નોંધાયું & બેંક બેલેન્સ અપડેટ થયું!',
+                toastTxSaved: 'વ્યવહાર સેવ થયો!',
+                toastNoMonthData: 'આ મહિનામાં કોઈ ડેટા નથી!',
+                toastCsvDone: 'Excel (CSV) રિપોર્ટ ડાઉનલોડ થયો!',
+                toastBackupDone: 'બેકઅપ ડાઉનલોડ થઈ ગયો!',
+                toastRestored: 'ડેટા સફળતાપૂર્વક રીસ્ટોર થયો!',
+                toastInvalidFile: 'અમાન્ય બેકઅપ ફાઇલ!',
+                toastReadError: 'ફાઇલ વાંચવામાં ભૂલ!',
+                toastDeleted: 'એન્ટ્રી ડિલીટ થઈ!',
+                toastResetDone: 'ડેટા રીસેટ થઈ ગયો!',
+                csvHeader: 'તારીખ,પ્રકાર,વિગત,કેટેગરી,રકમ,નોંધ',
+                csvIncome: 'આવક',
+                csvExpense: 'ખર્ચ',
+                btnPickContact: '📇 કોન્ટેક્ટ લિસ્ટમાંથી લો',
+                btnSavedContacts: '📋 સેવ / VCF',
+                modalContactsTitle: '📇 કોન્ટેક્ટ પસંદ કરો',
+                contactsHelpText: 'iPhone Safari માં Apple પ્રાઇવસીના કારણે સીધું કોન્ટેક્ટ લિસ્ટ ખૂલતું નથી. તમે અહીં .vcf ફાઇલ અપલોડ કરી શકો છો અથવા એકવાર ઉમેરેલા કોન્ટેક્ટ નીચેથી ૧ ક્લિકમાં પસંદ કરી શકો છો.',
+                btnImportVCF: '📥 ફોન કોન્ટેક્ટ (.vcf) અપલોડ કરો',
+                phSearchContact: 'નામ અથવા નંબર શોધો...',
+                noContactsSaved: 'હજુ કોઈ કોન્ટેક્ટ સેવ નથી. ઉપરથી .vcf ફાઇલ અપલોડ કરો અથવા ફોર્મમાં નંબર નાખતા આપમેળે સેવ થશે.',
+                toastContactPicked: 'કોન્ટેક્ટ પસંદ થઈ ગયો!',
+                toastContactNotSupported: 'iPhone Safari ડાયરેક્ટ કોન્ટેક્ટ ખોલવા દેતું નથી — અહીંથી પસંદ કરો અથવા .vcf અપલોડ કરો.',
+                toastVcfImported: 'કોન્ટેક્ટ સફળતાપૂર્વક ઉમેરાયા!',
+                toastVcfEmpty: 'આ ફાઇલમાં કોઈ માન્ય કોન્ટેક્ટ નંબર મળ્યો નથી.',
+                ipoBannerTitle: 'IPO ફંડ ટ્રેકર (મલ્ટી-એકાઉન્ટ)',
+                ipoBannerSub: 'અલગ-અલગ વ્યક્તિને GPay થી આપેલા IPO ના પૈસા, પરત (₹0) અને રીઇન્વેસ્ટનો હિસાબ',
+                btnAddIpo: '+ નવો IPO ઉમેરો',
+                ipoActiveTotalLbl: 'હાલ IPO માં રોકાયેલ (બાકી)',
+                ipoActiveCountSuffix: 'એકાઉન્ટ બાકી',
+                ipoZeroCountLbl: 'પરત / રીઇન્વેસ્ટ (₹0 શૂન્ય)',
+                ipoZeroSub: 'પૂર્ણ થયેલ IPO હિસાબ',
+                ipoPersonSummaryLbl: '👤 વ્યક્તિ મુજબ બાકી IPO રકમ:',
+                searchIpoPh: 'વ્યક્તિ અથવા IPO નું નામ શોધો...',
+                ipoFilterActive: 'બાકી (ચાલુ)',
+                ipoFilterReturned: 'પરત (₹0)',
+                ipoFilterReinvested: 'રીઇન્વેસ્ટ (₹0)',
+                ipoBadgeActive: 'ચાલુ / બાકી',
+                ipoBadgeReturned: '✓ પરત આવ્યા (₹0)',
+                ipoBadgeReinvested: '🔁 રીઇન્વેસ્ટ (₹0)',
+                ipoReturnDateLbl: 'પરત તારીખ:',
+                ipoReinvestedToLbl: 'રીઇન્વેસ્ટ →',
+                btnIpoReturn: '✓ પરત આવ્યા (₹0)',
+                btnIpoReinvest: '🔁 રીઇન્વેસ્ટ',
+                btnIpoReopen: 'ફરી બાકી કરો',
+                modalIpoTitle: 'નવી IPO ફંડ એન્ટ્રી',
+                lblIpoPerson: 'વ્યક્તિ / એકાઉન્ટ હોલ્ડરનું નામ *',
+                phIpoPerson: 'દા.ત. રાહુલ પટેલ / મમ્મી એકાઉન્ટ',
+                lblIpoName: 'IPO નું નામ *',
+                phIpoName: 'દા.ત. Tata Tech / NTPC Green IPO',
+                phIpoNote: 'દા.ત. GPay / PhonePe UPI',
+                modalIpoReturnTitle: 'IPO પૈસા પરત આવ્યા (₹0 કરો)',
+                lblIpoReturnDate: 'પૈસા પરત આવ્યાની તારીખ *',
+                phIpoReturnNote: 'દા.ત. GPay પરત આવ્યા / એલોટમેન્ટ નથી લાગ્યું',
+                btnConfirmIpoReturn: '✓ પરત જમા કરો (IPO શૂન્ય કરો)',
+                modalIpoReinvestTitle: '🔁 આ જ પૈસા નવા IPO માં રીઇન્વેસ્ટ કરો',
+                lblNewIpoName: 'નવા IPO નું નામ *',
+                lblReinvestDate: 'રીઇન્વેસ્ટ તારીખ *',
+                btnConfirmReinvest: '🔁 જૂનો IPO શૂન્ય કરી નવામાં રીઇન્વેસ્ટ કરો',
+                ipoFundDashLabel: 'IPO ફંડ:',
+                toastIpoSaved: 'IPO ફંડ એન્ટ્રી સેવ થઈ!',
+                toastIpoReturned: 'IPO પૈસા પરત જમા થયા (બાકી ₹0)!',
+                toastIpoReinvested: 'જૂનો IPO ₹0 થયો & નવા IPO માં રીઇન્વેસ્ટ થયું!',
+                toastIpoReopened: 'IPO એન્ટ્રી ફરી બાકી થઈ!',
+                toastNoIpoData: 'કોઈ IPO ડેટા નથી!',
+                ipoCsvHeader: 'વ્યક્તિ,IPO નામ,આપેલ રકમ,બાકી રકમ,આપેલ તારીખ,રિટર્ન તારીખ,સ્ટેટસ,રીઇન્વેસ્ટ IPO,નોંધ',
+                modalUdhaarEditTitle: 'ઉછીના એન્ટ્રી એડિટ કરો',
+                modalIpoEditTitle: 'IPO એન્ટ્રી એડિટ કરો',
+                modalTxEditTitle: 'આવક / ખર્ચ એડિટ કરો',
+                toastUpdated: 'ફેરફાર સેવ થઈ ગયો!'
+            },
+            en: {
+                pageTitle: 'My Hisab Pro - 100% Offline Finance Tracker',
+                appName: 'My Hisab Pro',
+                offlineTag: '100% Offline App',
+                pinLockedTitle: 'My Hisab is Locked',
+                pinEnterMsg: 'Enter your 4-digit PIN',
+                pinWrongMsg: 'Wrong PIN! Try again',
+                clearBtn: 'Clear',
+                navDashboard: 'Dashboard',
+                navUdhaarFull: 'Lending / Loans',
+                navUdhaarShort: 'Loans',
+                navIpoFull: 'IPO Funds',
+                navIpoShort: 'IPO',
+                navAccountsFull: 'Banks & Invest',
+                navAccountsShort: 'Banks',
+                navTxFull: 'Income / Expense',
+                navTxShort: 'Cashflow',
+                titlePrivacy: 'Hide / Show Balances',
+                titleTheme: 'Dark / Light Mode',
+                titleSettings: 'Settings, Language, PIN & Backup',
+                netWorthLabel: 'Total Net Worth',
+                netWorthFormula: '(Banks + Investments + IPO Funds + Receivables) − Payables',
+                btnAddUdhaarShort: '+ Loan',
+                btnAddIpoShort: '+ IPO',
+                btnAddIncome: '+ Income',
+                btnAddExpense: '+ Expense',
+                statBank: 'Bank Balance',
+                statInv: 'Investments & IPO',
+                statReceive: 'To Receive (Pending)',
+                statPay: 'To Pay (Pending)',
+                statBorrowedSub: 'Borrowed',
+                bankCountSuffix: 'Bank Accounts',
+                invCountSuffix: 'Investments',
+                interestLabel: 'Interest:',
+                lentSub: 'Lent out',
+                alertsTitle: '🔔 Return Date Alerts',
+                viewAll: 'View All',
+                chartTitle: '📊 Monthly Expense Chart',
+                detailsBtn: 'Details',
+                noPendingUdhaar: 'No pending lending or borrowing records!',
+                overdueExcl: 'Overdue!',
+                returnPrefix: 'Return:',
+                toReceiveBadge: 'To Receive',
+                toPayBadge: 'To Pay',
+                noMonthExp: 'No expenses recorded this month yet.',
+                totalExpLabel: 'Total Expense',
+                udhaarBannerTitle: 'Lending & Borrowing (Installments, Interest & WhatsApp)',
+                udhaarBannerSub: 'Track partial payments, calculate interest, and send one-click WhatsApp reminders',
+                btnNewEntry: '+ New Entry',
+                searchUdhaarPh: 'Search person name or note...',
+                filterAll: 'All',
+                filterPending: 'Pending',
+                filterOverdue: 'Overdue',
+                filterSettled: 'Settled',
+                noEntryFound: 'No entries found.',
+                typeGiven: 'Lent (To Receive)',
+                typeTaken: 'Borrowed (To Pay)',
+                badgeSettled: '✓ Settled',
+                badgeOverdue: 'Overdue',
+                badgePending: 'Pending',
+                interestPctSuffix: '% Int.',
+                interestWord: 'Interest',
+                principalLbl: 'Principal:',
+                paidLbl: 'Paid:',
+                givenDateLbl: 'Given:',
+                btnInstallment: '+ Installment',
+                btnMarkPending: 'Mark Pending',
+                btnMarkSettled: '✓ Mark Settled',
+                bankSectionTitle: 'My Bank Accounts',
+                bankSectionSub: 'Selecting a bank in income/expense will automatically update its balance here',
+                btnAddBank: '+ Add Bank',
+                noBankMsg: 'No bank accounts added yet.',
+                invSectionTitle: 'Investments (SIP, IPO, Stocks)',
+                invSectionSub: 'Current value of all your investments',
+                btnAddInv: '+ Add Investment',
+                noInvMsg: 'No investments added yet.',
+                txBannerTitle: 'Income & Daily Expenses',
+                txBannerSub: 'View monthly reports, export Excel (CSV), or print PDF',
+                searchTxPh: 'Search expense or income...',
+                btnExportCSV: '📥 Excel (CSV)',
+                btnPrintPDF: '🖨️ PDF / Print',
+                monthlyInc: 'Monthly Income',
+                monthlyExp: 'Monthly Expense',
+                netSavings: 'Net Savings',
+                txFilterAll: 'All Transactions',
+                txFilterExp: 'Expenses Only',
+                txFilterInc: 'Income Only',
+                noTxMsg: 'No transactions found for this month.',
+                modalUdhaarTitle: 'Add Loan / Udhaar Entry',
+                lblPerson: 'Person Name *',
+                phPerson: 'e.g. Rajesh Patel',
+                lblPhone: 'Mobile No. (WhatsApp)',
+                lblAmount: 'Amount (₹) *',
+                lblInterest: 'Monthly Interest % (Optional)',
+                lblGivenDate: 'Given Date *',
+                lblReturnDate: 'Return Date (Optional)',
+                lblReminderFreq: 'WhatsApp Reminder Frequency (Optional)',
+                freqNone: 'Off (Manual)',
+                freqDaily: 'Daily',
+                freq3Days: 'Every 3 Days',
+                freqWeekly: 'Weekly',
+                freqMonthly: 'Monthly',
+                noReturnDate: 'No return date',
+                waDueTitle: '💬 Today\'s WhatsApp Reminders',
+                btnSendNow: 'Send WhatsApp',
+                badgeDueToday: '🔔 Reminder Due',
+                lblNotes: 'Notes (Optional)',
+                phUdhaarNote: 'e.g. For medical emergency',
+                btnSave: 'Save',
+                modalPartialTitle: 'Partial Payment (Add Installment)',
+                lblPartialAmt: 'Received / Paid Amount (₹) *',
+                lblDate: 'Date *',
+                btnSaveInstallment: 'Save Installment',
+                remPrincipalLbl: 'Remaining Principal:',
+                newBankTitle: 'New Bank Account',
+                newInvTitle: 'New Investment',
+                updateBalTitle: 'Update Balance',
+                lblName: 'Name *',
+                phAccountName: 'e.g. HDFC Bank / SIP',
+                lblBalance: 'Balance (₹) *',
+                modalTxTitle: 'Add Income / Expense',
+                typeExpense: 'Expense',
+                typeIncome: 'Income',
+                lblDetails: 'Description *',
+                phTxTitle: 'e.g. Petrol / Salary / Groceries',
+                lblCategory: 'Category',
+                lblBankAuto: 'Bank Account (Auto Update)',
+                cashNoBank: 'Cash / No Bank',
+                phTxNote: 'e.g. UPI / Cash',
+                modalSettingsTitle: 'Settings, Language, PIN & Backup',
+                langSectionTitle: '🌐 Select Language (ભાષા)',
+                pinSectionTitle: '🔐 4-Digit PIN Lock',
+                pinOnMsg: 'PIN lock is ON. Enter a new 4-digit PIN to change it.',
+                pinOffMsg: 'PIN lock is currently OFF.',
+                phNewPin: 'New 4-digit PIN',
+                btnSetPin: 'Set PIN',
+                btnRemovePin: 'Remove PIN Lock',
+                backupSectionTitle: '💾 Offline Data Backup',
+                btnDownloadBackup: 'Download Backup (.json)',
+                btnRestoreBackup: 'Restore Backup (Upload)',
+                dataManageTitle: '🗂️ Data Management',
+                btnClearAllData: '🧹 Start Fresh (Clear All Data to ₹0)',
+                btnResetData: 'Restore Sample Data (Reset)',
+                btnCancel: 'Cancel',
+                btnConfirmYes: 'Yes, Proceed',
+                deleteTitle: 'Delete Entry',
+                deleteMsg: 'Are you sure you want to delete this entry?',
+                resetTitle: 'Reset Data',
+                resetMsg: 'Clear all data and restore sample data?',
+                clearAllTitle: 'Start Fresh (₹0)',
+                clearAllMsg: 'Clear all sample/existing data and start with a completely empty ledger?',
+                toastClearedAll: 'All data cleared! You can now start your real ledger.',
+                toastDark: 'Dark mode enabled',
+                toastLight: 'Light mode enabled',
+                toastPrivacyOn: 'Privacy mode ON (Balances hidden)',
+                toastPrivacyOff: 'Balances visible',
+                toastLangChanged: 'Language switched to English!',
+                toastPinInvalid: 'Please enter a valid 4-digit (0-9) PIN!',
+                toastPinSet: '4-digit PIN lock enabled!',
+                toastPinRemoved: 'PIN lock removed!',
+                toastUdhaarSaved: 'Entry saved!',
+                toastPartialSettled: 'Full amount paid (Settled)!',
+                toastPartialSaved: 'Installment recorded!',
+                toastSettled: 'Marked as settled!',
+                toastPending: 'Marked as pending!',
+                toastSaved: 'Saved successfully!',
+                toastTxBankUpdated: 'Saved & bank balance updated!',
+                toastTxSaved: 'Transaction saved!',
+                toastNoMonthData: 'No data for this month!',
+                toastCsvDone: 'Excel (CSV) report downloaded!',
+                toastBackupDone: 'Backup downloaded!',
+                toastRestored: 'Data restored successfully!',
+                toastInvalidFile: 'Invalid backup file!',
+                toastReadError: 'Error reading file!',
+                toastDeleted: 'Entry deleted!',
+                toastResetDone: 'Data reset complete!',
+                csvHeader: 'Date,Type,Description,Category,Amount,Note',
+                csvIncome: 'Income',
+                csvExpense: 'Expense',
+                btnPickContact: '📇 Pick from Contacts',
+                btnSavedContacts: '📋 Saved / VCF',
+                modalContactsTitle: '📇 Select Contact',
+                contactsHelpText: 'iPhone Safari restricts direct access to Apple Contacts for web apps. You can import a .vcf file once or pick from auto-saved contacts below.',
+                btnImportVCF: '📥 Import Phone Contacts (.vcf)',
+                phSearchContact: 'Search name or phone...',
+                noContactsSaved: 'No saved contacts yet. Import a .vcf file above or add a number in the form to auto-save it.',
+                toastContactPicked: 'Contact selected!',
+                toastContactNotSupported: 'iPhone Safari blocks direct contact picker — pick below or import .vcf.',
+                toastVcfImported: 'Contacts imported successfully!',
+                toastVcfEmpty: 'No valid contact numbers found in this file.',
+                ipoBannerTitle: 'IPO Fund Tracker (Multi-Account)',
+                ipoBannerSub: 'Track GPay funds sent to different people for IPOs, returns (₹0), and reinvestments',
+                btnAddIpo: '+ Add IPO Fund',
+                ipoActiveTotalLbl: 'Active IPO Funds (Pending)',
+                ipoActiveCountSuffix: 'active accounts',
+                ipoZeroCountLbl: 'Returned / Reinvested (₹0)',
+                ipoZeroSub: 'Completed / zeroed IPOs',
+                ipoPersonSummaryLbl: '👤 Pending IPO Amount by Person:',
+                searchIpoPh: 'Search person or IPO name...',
+                ipoFilterActive: 'Active (Pending)',
+                ipoFilterReturned: 'Returned (₹0)',
+                ipoFilterReinvested: 'Reinvested (₹0)',
+                ipoBadgeActive: 'Active / Pending',
+                ipoBadgeReturned: '✓ Returned (₹0)',
+                ipoBadgeReinvested: '🔁 Reinvested (₹0)',
+                ipoReturnDateLbl: 'Return Date:',
+                ipoReinvestedToLbl: 'Reinvested →',
+                btnIpoReturn: '✓ Returned (₹0)',
+                btnIpoReinvest: '🔁 Reinvest',
+                btnIpoReopen: 'Mark Active',
+                modalIpoTitle: 'Add IPO Fund Entry',
+                lblIpoPerson: 'Person / Account Holder Name *',
+                phIpoPerson: 'e.g. Rahul Patel / Mom Account',
+                lblIpoName: 'IPO Name *',
+                phIpoName: 'e.g. Tata Tech / NTPC Green IPO',
+                phIpoNote: 'e.g. GPay / PhonePe UPI',
+                modalIpoReturnTitle: 'Mark IPO Funds Returned (₹0)',
+                lblIpoReturnDate: 'Return Date *',
+                phIpoReturnNote: 'e.g. Refund received via GPay',
+                btnConfirmIpoReturn: '✓ Mark Returned (Zero Out)',
+                modalIpoReinvestTitle: '🔁 Reinvest Funds into New IPO',
+                lblNewIpoName: 'New IPO Name *',
+                lblReinvestDate: 'Reinvest Date *',
+                btnConfirmReinvest: '🔁 Zero Old IPO & Reinvest',
+                ipoFundDashLabel: 'IPO Funds:',
+                toastIpoSaved: 'IPO fund entry saved!',
+                toastIpoReturned: 'IPO funds marked returned (Balance ₹0)!',
+                toastIpoReinvested: 'Old IPO zeroed & reinvested into new IPO!',
+                toastIpoReopened: 'IPO entry marked active again!',
+                toastNoIpoData: 'No IPO data to export!',
+                ipoCsvHeader: 'Person,IPO Name,Given Amount,Pending Balance,Given Date,Return Date,Status,Reinvested To,Note',
+                modalUdhaarEditTitle: 'Edit Loan / Udhaar Entry',
+                modalIpoEditTitle: 'Edit IPO Fund Entry',
+                modalTxEditTitle: 'Edit Income / Expense',
+                toastUpdated: 'Changes saved!'
+            }
+        };
+
+        const CAT_MAP_EN = {
+            'ખાવાનું': 'Food & Groceries',
+            'મુસાફરી/પેટ્રોલ': 'Travel / Petrol',
+            'શોપિંગ': 'Shopping',
+            'બિલ/રિચાર્જ': 'Bills / Recharge',
+            'મેડિકલ': 'Medical',
+            'અન્ય': 'Other',
+            'પગાર (Salary)': 'Salary',
+            'બિઝનેસ': 'Business',
+            'વ્યાજ/ડિવિડન્ડ': 'Interest / Dividend',
+            'ફ્રીલાન્સ': 'Freelance',
+            'અન્ય આવક': 'Other Income'
+        };
+
+        /* ==================== CONSTANTS & HELPERS ==================== */
+        const STORAGE_KEY = 'maro_hisab_pro_v2';
+        let privacyMode = false;
+        let udhaarFilter = 'all';
+        let ipoFilter = 'all';
+        let txTypeFilter = 'all';
+        let enteredPin = '';
+
+        const EXPENSE_CATS = ['ખાવાનું', 'મુસાફરી/પેટ્રોલ', 'શોપિંગ', 'બિલ/રિચાર્જ', 'મેડિકલ', 'અન્ય'];
+        const INCOME_CATS = ['પગાર (Salary)', 'બિઝનેસ', 'વ્યાજ/ડિવિડન્ડ', 'ફ્રીલાન્સ', 'અન્ય આવક'];
+        const CHART_COLORS = ['#4f46e5', '#e11d48', '#f59e0b', '#10b981', '#8b5cf6', '#06b6d4'];
+
+        function getLang() {
+            return state?.settings?.lang === 'en' ? 'en' : 'gu';
+        }
+
+        function t(key) {
+            const lang = getLang();
+            return I18N[lang][key] || I18N.gu[key] || key;
+        }
+
+        function translateCategory(cat) {
+            if (getLang() === 'en') return CAT_MAP_EN[cat] || cat;
+            return cat;
+        }
+
+        function applyLanguage() {
+            const lang = getLang();
+            document.documentElement.lang = lang;
+            document.title = t('pageTitle');
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                el.textContent = t(el.dataset.i18n);
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                el.placeholder = t(el.dataset.i18nPlaceholder);
+            });
+            document.querySelectorAll('[data-i18n-title]').forEach(el => {
+                el.title = t(el.dataset.i18nTitle);
+            });
+
+            const btnGu = document.getElementById('btn-lang-gu');
+            const btnEn = document.getElementById('btn-lang-en');
+            if (btnGu && btnEn) {
+                btnGu.className = `btn btn-sm ${lang === 'gu' ? 'btn-brand' : 'btn-soft'}`;
+                btnEn.className = `btn btn-sm ${lang === 'en' ? 'btn-brand' : 'btn-soft'}`;
+            }
+        }
+
+        function setLanguage(lang) {
+            if (!state.settings) state.settings = { theme: 'light', pin: '', lang: 'gu' };
+            state.settings.lang = lang;
+            applyLanguage();
+            saveState();
+            updatePinStatusText();
+            showToast(t('toastLangChanged'));
+        }
+
+        function getTodayISO() { return getOffsetDateISO(0); }
+
+        function getOffsetDateISO(days) {
+            const d = new Date();
+            d.setDate(d.getDate() + days);
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        function formatINR(num) {
+            if (privacyMode) return '₹••••';
+            const val = Number(num) || 0;
+            return '₹' + val.toLocaleString('en-IN', { maximumFractionDigits: 2 });
+        }
+
+        function escapeHTML(str) {
+            return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.add('show');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+        }
+
+        /* ==================== STATE MANAGEMENT ==================== */
+        function getSampleData() {
+            return {
+                udhaar: [
+                    {
+                        id: 'u1', type: 'given', person: 'રાજેશ પટેલ (નમૂનો)', phone: '9876543210',
+                        amount: 5000, paidAmount: 1500, payments: [{ amount: 1500, date: getOffsetDateISO(-5) }],
+                        interestRate: 2, date: getOffsetDateISO(-35), returnDate: getOffsetDateISO(-2),
+                        reminderFreq: 'weekly', lastRemindedDate: '',
+                        notes: 'મેડિકલ ઈમરજન્સી માટે', settled: false
+                    },
+                    {
+                        id: 'u2', type: 'given', person: 'કિરણભાઈ શાહ (નમૂનો)', phone: '',
+                        amount: 3000, paidAmount: 0, payments: [],
+                        interestRate: 0, date: getOffsetDateISO(-5), returnDate: getOffsetDateISO(4),
+                        reminderFreq: 'none', lastRemindedDate: '',
+                        notes: 'ફોન લેવા માટે', settled: false
+                    },
+                    {
+                        id: 'u3', type: 'taken', person: 'મહેશભાઈ (નમૂનો)', phone: '',
+                        amount: 2000, paidAmount: 0, payments: [],
+                        interestRate: 0, date: getOffsetDateISO(-10), returnDate: getOffsetDateISO(12),
+                        reminderFreq: 'none', lastRemindedDate: '',
+                        notes: 'શોપિંગ માટે', settled: false
+                    }
+                ],
+                accounts: [
+                    { id: 'b1', category: 'bank', name: 'HDFC Bank (નમૂનો)', balance: 45000 },
+                    { id: 'b2', category: 'bank', name: 'SBI Savings (નમૂનો)', balance: 18500 },
+                    { id: 'i1', category: 'investment', name: 'Mutual Fund SIP (નમૂનો)', balance: 35000 }
+                ],
+                transactions: [
+                    { id: 't1', type: 'income', title: 'માસિક પગાર (નમૂનો)', amount: 35000, category: 'પગાર (Salary)', date: getOffsetDateISO(-3), accountId: 'b1', note: 'HDFC Bank' },
+                    { id: 't2', type: 'expense', title: 'પેટ્રોલ પુરાવ્યું (નમૂનો)', amount: 500, category: 'મુસાફરી/પેટ્રોલ', date: getTodayISO(), accountId: 'b1', note: 'UPI' },
+                    { id: 't3', type: 'expense', title: 'શાકભાજી અને કરિયાણું (નમૂનો)', amount: 850, category: 'ખાવાનું', date: getTodayISO(), accountId: '', note: 'રોકડા' }
+                ],
+                contacts: [
+                    { name: 'રાજેશ પટેલ (નમૂનો)', phone: '9876543210' }
+                ],
+                ipos: [
+                    {
+                        id: 'ipo1', person: 'રાહુલ પટેલ (નમૂનો)', ipoName: 'NTPC Green IPO',
+                        amount: 15000, givenDate: getOffsetDateISO(-4), returnDate: '',
+                        status: 'active', reinvestedTo: '', note: 'GPay UPI'
+                    },
+                    {
+                        id: 'ipo2', person: 'મીનાબેન શાહ (નમૂનો)', ipoName: 'Swiggy IPO',
+                        amount: 15000, givenDate: getOffsetDateISO(-12), returnDate: getOffsetDateISO(-6),
+                        status: 'returned', reinvestedTo: '', note: 'GPay પરત આવ્યા'
+                    }
+                ],
+                settings: { theme: 'light', pin: '', lang: 'gu' }
+            };
+        }
+
+        let state = loadState();
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (!parsed.settings) parsed.settings = { theme: 'light', pin: '', lang: 'gu' };
+                    if (!parsed.settings.lang) parsed.settings.lang = 'gu';
+                    if (!Array.isArray(parsed.udhaar)) parsed.udhaar = [];
+                    if (!Array.isArray(parsed.accounts)) parsed.accounts = [];
+                    if (!Array.isArray(parsed.transactions)) parsed.transactions = [];
+                    if (!Array.isArray(parsed.contacts)) parsed.contacts = [];
+                    if (!Array.isArray(parsed.ipos)) parsed.ipos = [];
+                    return parsed;
+                }
+            } catch (e) {}
+            const sample = getSampleData();
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(sample)); } catch (e) {}
+            return sample;
+        }
+
+        function saveState() {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+            renderAll();
+        }
+
+        /* ==================== UDHAAR MATH & REMINDER LOGIC ==================== */
+        function calcUdhaarMetrics(item) {
+            const principal = Number(item.amount) || 0;
+            const paid = Number(item.paidAmount) || 0;
+            const remainingPrincipal = Math.max(0, principal - paid);
+            const rate = Number(item.interestRate) || 0;
+            let interest = 0;
+
+            if (rate > 0 && !item.settled && remainingPrincipal > 0) {
+                const start = new Date(item.date);
+                const now = new Date(getTodayISO());
+                const diffDays = Math.max(0, Math.floor((now - start) / (1000 * 60 * 60 * 24)));
+                interest = Math.round((remainingPrincipal * (rate / 100)) * (diffDays / 30));
+            }
+
+            return {
+                principal,
+                paid,
+                remainingPrincipal,
+                interest,
+                totalDue: item.settled ? 0 : remainingPrincipal + interest
+            };
+        }
+
+        function isOverdue(item) {
+            return !item.settled && Boolean(item.returnDate) && item.returnDate < getTodayISO();
+        }
+
+        function getFreqIntervalDays(freq) {
+            if (freq === 'daily') return 1;
+            if (freq === '3days') return 3;
+            if (freq === 'weekly') return 7;
+            if (freq === 'monthly') return 30;
+            return 0;
+        }
+
+        function getFreqLabel(freq) {
+            if (freq === 'daily') return t('freqDaily');
+            if (freq === '3days') return t('freq3Days');
+            if (freq === 'weekly') return t('freqWeekly');
+            if (freq === 'monthly') return t('freqMonthly');
+            return '';
+        }
+
+        function isReminderDue(item) {
+            if (item.settled || item.type !== 'given') return false;
+            const interval = getFreqIntervalDays(item.reminderFreq);
+            if (!interval) return false;
+            const today = getTodayISO();
+            if (item.lastRemindedDate === today) return false;
+            if (!item.lastRemindedDate) return true;
+            const last = new Date(item.lastRemindedDate);
+            const now = new Date(today);
+            const diffDays = Math.floor((now - last) / (1000 * 60 * 60 * 24));
+            return diffDays >= interval;
+        }
+
+        /* ==================== THEME, PRIVACY & PIN ==================== */
+        function applyTheme() {
+            const theme = state.settings?.theme || 'light';
+            document.documentElement.setAttribute('data-theme', theme);
+        }
+
+        function toggleTheme() {
+            state.settings.theme = state.settings.theme === 'dark' ? 'light' : 'dark';
+            applyTheme();
+            saveState();
+            showToast(state.settings.theme === 'dark' ? t('toastDark') : t('toastLight'));
+        }
+
+        function togglePrivacy() {
+            privacyMode = !privacyMode;
+            document.getElementById('btn-privacy').classList.toggle('active-state', privacyMode);
+            renderAll();
+            showToast(privacyMode ? t('toastPrivacyOn') : t('toastPrivacyOff'));
+        }
+
+        function checkPinOnLoad() {
+            if (state.settings?.pin && state.settings.pin.length === 4) {
+                document.getElementById('pin-overlay').classList.add('active');
+            }
+        }
+
+        function updatePinDots(isErr = false) {
+            const dots = document.querySelectorAll('#pin-dots .pin-dot');
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('filled', i < enteredPin.length);
+                dot.classList.toggle('error', isErr);
+            });
+        }
+
+        function pinPress(num) {
+            if (enteredPin.length >= 4) return;
+            enteredPin += num;
+            updatePinDots();
+            if (enteredPin.length === 4) {
+                if (enteredPin === state.settings.pin) {
+                    document.getElementById('pin-overlay').classList.remove('active');
+                    enteredPin = '';
+                    updatePinDots();
+                } else {
+                    updatePinDots(true);
+                    document.getElementById('pin-msg').textContent = t('pinWrongMsg');
+                    setTimeout(() => {
+                        enteredPin = '';
+                        updatePinDots(false);
+                        document.getElementById('pin-msg').textContent = t('pinEnterMsg');
+                    }, 600);
+                }
+            }
+        }
+
+        function pinBack() { enteredPin = enteredPin.slice(0, -1); updatePinDots(); }
+        function pinClear() { enteredPin = ''; updatePinDots(); }
+
+        function updatePinStatusText() {
+            const hasPin = Boolean(state.settings?.pin);
+            document.getElementById('pin-status-text').textContent = hasPin ? t('pinOnMsg') : t('pinOffMsg');
+            document.getElementById('btn-remove-pin').style.display = hasPin ? 'inline-flex' : 'none';
+        }
+
+        function openSettingsModal() {
+            applyLanguage();
+            updatePinStatusText();
+            document.getElementById('new-pin-input').value = '';
+            openModal('modal-settings');
+        }
+
+        function savePinSetting() {
+            const val = document.getElementById('new-pin-input').value.trim();
+            if (!/^\d{4}$/.test(val)) {
+                showToast(t('toastPinInvalid'));
+                return;
+            }
+            state.settings.pin = val;
+            saveState();
+            closeModal('modal-settings');
+            showToast(t('toastPinSet'));
+        }
+
+        function removePinSetting() {
+            state.settings.pin = '';
+            saveState();
+            closeModal('modal-settings');
+            showToast(t('toastPinRemoved'));
+        }
+
+        /* ==================== NAVIGATION ==================== */
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            const target = document.getElementById(`tab-${tabId}`);
+            if (target) target.classList.add('active');
+
+            document.querySelectorAll('.nav-btn-desktop, .nav-btn-mobile').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.tab === tabId);
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* ==================== RENDER ALL ==================== */
+        function renderAll() {
+            renderDashboard();
+            renderUdhaar();
+            renderIPO();
+            renderAccounts();
+            renderTransactions();
+        }
+
+        /* 1. DASHBOARD + OFFLINE SVG DONUT CHART */
+        function renderDashboard() {
+            const banks = state.accounts.filter(a => a.category === 'bank');
+            const invs = state.accounts.filter(a => a.category === 'investment');
+            const activeIpos = (state.ipos || []).filter(i => i.status === 'active');
+
+            const bankTotal = banks.reduce((s, a) => s + Number(a.balance), 0);
+            const invTotal = invs.reduce((s, a) => s + Number(a.balance), 0);
+            const ipoTotal = activeIpos.reduce((s, i) => s + Number(i.amount), 0);
+
+            let receiveTotal = 0, receiveInterest = 0, payTotal = 0;
+            state.udhaar.forEach(u => {
+                if (u.settled) return;
+                const m = calcUdhaarMetrics(u);
+                if (u.type === 'given') {
+                    receiveTotal += m.totalDue;
+                    receiveInterest += m.interest;
+                } else {
+                    payTotal += m.totalDue;
+                }
+            });
+
+            const netWorth = (bankTotal + invTotal + ipoTotal + receiveTotal) - payTotal;
+
+            document.getElementById('dash-net-worth').textContent = formatINR(netWorth);
+            document.getElementById('dash-bank-total').textContent = formatINR(bankTotal);
+            document.getElementById('dash-bank-count').textContent = `${banks.length} ${t('bankCountSuffix')}`;
+            document.getElementById('dash-inv-total').textContent = formatINR(invTotal + ipoTotal);
+            document.getElementById('dash-inv-count').textContent = ipoTotal > 0
+                ? `${invs.length} ${t('invCountSuffix')} • ${t('ipoFundDashLabel')} ${formatINR(ipoTotal)}`
+                : `${invs.length} ${t('invCountSuffix')}`;
+            document.getElementById('dash-receive-total').textContent = formatINR(receiveTotal);
+            document.getElementById('dash-receive-int').textContent = receiveInterest > 0
+                ? `${t('interestLabel')} ${formatINR(receiveInterest)}`
+                : t('lentSub');
+            document.getElementById('dash-pay-total').textContent = formatINR(payTotal);
+
+            // Due WhatsApp Reminders Queue
+            const dueReminders = state.udhaar.filter(isReminderDue);
+            const waCard = document.getElementById('dash-wa-reminders-card');
+            if (dueReminders.length > 0) {
+                waCard.style.display = 'block';
+                document.getElementById('dash-wa-due-count').textContent = dueReminders.length;
+                document.getElementById('dash-wa-reminders-list').innerHTML = dueReminders.map(item => {
+                    const m = calcUdhaarMetrics(item);
+                    return `
+                        <div class="alert-row" style="background:var(--emerald-50); border-color:var(--emerald-100);">
+                            <div class="row-left">
+                                <div class="avatar-circle bg-emerald-soft">💬</div>
+                                <div style="min-width:0;">
+                                    <p class="item-title truncate">${escapeHTML(item.person)}</p>
+                                    <p class="item-meta">${formatINR(m.totalDue)} • ${escapeHTML(getFreqLabel(item.reminderFreq))}</p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="sendWhatsApp('${item.id}')" class="btn btn-wa btn-sm">${escapeHTML(t('btnSendNow'))}</button>
+                        </div>`;
+                }).join('');
+            } else {
+                waCard.style.display = 'none';
+            }
+
+            // Return Date Alerts
+            const pendingWithDate = state.udhaar
+                .filter(u => !u.settled)
+                .sort((a, b) => {
+                    if (a.returnDate && b.returnDate) return a.returnDate.localeCompare(b.returnDate);
+                    if (a.returnDate) return -1;
+                    if (b.returnDate) return 1;
+                    return (a.date || '').localeCompare(b.date || '');
+                });
+
+            const alertsEl = document.getElementById('dash-alerts-list');
+            if (pendingWithDate.length === 0) {
+                alertsEl.innerHTML = `<div class="empty-state">${t('noPendingUdhaar')}</div>`;
+            } else {
+                alertsEl.innerHTML = pendingWithDate.slice(0, 4).map(item => {
+                    const m = calcUdhaarMetrics(item);
+                    const overdue = isOverdue(item);
+                    const isGiven = item.type === 'given';
+                    const dateText = item.returnDate
+                        ? `${overdue ? t('overdueExcl') : t('returnPrefix')} ${escapeHTML(item.returnDate)}`
+                        : `${t('givenDateLbl')} ${escapeHTML(item.date)} • ${t('noReturnDate')}`;
+                    return `
+                        <div class="alert-row ${overdue ? 'overdue' : ''}">
+                            <div class="row-left">
+                                <div class="avatar-circle ${overdue ? 'bg-rose-soft' : 'bg-amber-soft'}">
+                                    ${overdue ? '!' : '⏰'}
+                                </div>
+                                <div style="min-width:0;">
+                                    <p class="item-title truncate">${escapeHTML(item.person)}</p>
+                                    <p class="item-meta ${overdue ? 'danger' : ''}">${dateText}</p>
+                                </div>
+                            </div>
+                            <div class="row-right">
+                                <p class="item-title ${isGiven ? 'text-emerald' : 'text-rose'}">${isGiven ? '+' : '-'}${formatINR(m.totalDue)}</p>
+                                <span class="badge ${isGiven ? 'badge-emerald' : 'badge-rose'}">${isGiven ? t('toReceiveBadge') : t('toPayBadge')}</span>
+                            </div>
+                        </div>`;
+                }).join('');
+            }
+
+            renderDonutChart();
+        }
+
+        function renderDonutChart() {
+            const container = document.getElementById('dash-chart-container');
+            const currentMonth = getTodayISO().slice(0, 7);
+            const monthExps = state.transactions.filter(tx => tx.type === 'expense' && tx.date.startsWith(currentMonth));
+
+            if (monthExps.length === 0) {
+                container.innerHTML = `<div class="empty-state" style="width:100%;">${t('noMonthExp')}</div>`;
+                return;
+            }
+
+            const byCat = {};
+            let total = 0;
+            monthExps.forEach(e => {
+                const amt = Number(e.amount) || 0;
+                byCat[e.category] = (byCat[e.category] || 0) + amt;
+                total += amt;
+            });
+
+            const entries = Object.entries(byCat).sort((a, b) => b[1] - a[1]);
+            const radius = 56;
+            const circumference = 2 * Math.PI * radius;
+            let offset = 0;
+
+            const circles = entries.map(([cat, amt], idx) => {
+                const pct = total > 0 ? amt / total : 0;
+                const dash = pct * circumference;
+                const color = CHART_COLORS[idx % CHART_COLORS.length];
+                const seg = `<circle cx="75" cy="75" r="${radius}" fill="transparent" stroke="${color}" stroke-width="20" stroke-dasharray="${dash} ${circumference}" stroke-dashoffset="${-offset}" transform="rotate(-90 75 75)" />`;
+                offset += dash;
+                return seg;
+            }).join('');
+
+            const legend = entries.map(([cat, amt], idx) => {
+                const pct = Math.round((amt / total) * 100);
+                const color = CHART_COLORS[idx % CHART_COLORS.length];
+                return `
+                    <div class="legend-row">
+                        <div class="legend-left">
+                            <span class="legend-dot" style="background:${color};"></span>
+                            <span>${escapeHTML(translateCategory(cat))} (${pct}%)</span>
+                        </div>
+                        <strong>${formatINR(amt)}</strong>
+                    </div>`;
+            }).join('');
+
+            container.innerHTML = `
+                <svg width="150" height="150" viewBox="0 0 150 150" style="flex-shrink:0;">
+                    <circle cx="75" cy="75" r="${radius}" fill="transparent" stroke="var(--bg-subtle)" stroke-width="20" />
+                    ${circles}
+                    <text x="75" y="72" text-anchor="middle" fill="var(--text-muted)" font-size="11">${escapeHTML(t('totalExpLabel'))}</text>
+                    <text x="75" y="90" text-anchor="middle" fill="var(--text-main)" font-size="14" font-weight="700">${escapeHTML(formatINR(total))}</text>
+                </svg>
+                <div class="chart-legend">${legend}</div>`;
+        }
+
+        /* 2. UDHAAR TAB (Sorted by Given Date Ascending: Older first, Settled at bottom) */
+        function setUdhaarFilter(f) { udhaarFilter = f; renderUdhaar(); }
+
+        function renderUdhaar() {
+            document.querySelectorAll('.udhaar-filter-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.filter === udhaarFilter);
+            });
+
+            const q = (document.getElementById('udhaar-search').value || '').toLowerCase().trim();
+            let items = [...state.udhaar];
+
+            if (udhaarFilter === 'pending') items = items.filter(i => !i.settled);
+            if (udhaarFilter === 'overdue') items = items.filter(i => isOverdue(i));
+            if (udhaarFilter === 'settled') items = items.filter(i => i.settled);
+            if (q) {
+                items = items.filter(i =>
+                    (i.person || '').toLowerCase().includes(q) ||
+                    (i.notes || '').toLowerCase().includes(q) ||
+                    (i.phone || '').includes(q)
+                );
+            }
+
+            // Active items first, sorted by Given Date ascending (e.g., Dec before Jan)
+            items.sort((a, b) => Number(a.settled) - Number(b.settled) || (a.date || '').localeCompare(b.date || ''));
+
+            const container = document.getElementById('udhaar-list');
+            if (items.length === 0) {
+                container.innerHTML = `<div class="card empty-state" style="grid-column:1/-1;">${t('noEntryFound')}</div>`;
+                return;
+            }
+
+            container.innerHTML = items.map(item => {
+                const m = calcUdhaarMetrics(item);
+                const isGiven = item.type === 'given';
+                const overdue = isOverdue(item);
+                const remDue = isReminderDue(item);
+                const pct = m.principal > 0 ? Math.min(100, Math.round((m.paid / m.principal) * 100)) : 0;
+
+                return `
+                    <div class="card udhaar-card ${item.settled ? 'settled' : overdue ? 'overdue' : ''}">
+                        <div>
+                            <div class="udhaar-top">
+                                <div style="min-width:0;">
+                                    <div class="badge-group">
+                                        <span class="badge ${isGiven ? 'badge-emerald' : 'badge-rose'}">${isGiven ? t('typeGiven') : t('typeTaken')}</span>
+                                        ${item.settled
+                                            ? `<span class="badge badge-slate">${t('badgeSettled')}</span>`
+                                            : overdue
+                                                ? `<span class="badge badge-rose-strong">${t('badgeOverdue')}</span>`
+                                                : `<span class="badge badge-amber">${t('badgePending')}</span>`}
+                                        ${item.interestRate > 0 ? `<span class="badge badge-purple">${item.interestRate}${t('interestPctSuffix')}</span>` : ''}
+                                        ${remDue ? `<span class="badge badge-emerald">${t('badgeDueToday')}</span>` : ''}
+                                    </div>
+                                    <h3 class="item-title ${item.settled ? 'line-through' : ''}" style="font-size:16px;">${escapeHTML(item.person)}</h3>
+                                    ${item.notes ? `<p class="item-meta" style="margin-top:2px;">${escapeHTML(item.notes)}</p>` : ''}
+                                </div>
+                                <div class="row-right">
+                                    <p style="font-size:19px; font-weight:700;" class="${item.settled ? '' : isGiven ? 'text-emerald' : 'text-rose'}">
+                                        ${formatINR(item.settled ? m.principal : m.totalDue)}
+                                    </p>
+                                    ${m.interest > 0 && !item.settled ? `<p class="item-meta">+${formatINR(m.interest)} ${t('interestWord')}</p>` : ''}
+                                </div>
+                            </div>
+
+                            ${m.paid > 0 && !item.settled ? `
+                                <div style="margin-top:10px;">
+                                    <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--text-muted);">
+                                        <span>${t('principalLbl')} ${formatINR(m.principal)}</span>
+                                        <span class="text-emerald">${t('paidLbl')} ${formatINR(m.paid)} (${pct}%)</span>
+                                    </div>
+                                    <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+                                </div>` : ''}
+                        </div>
+
+                        <div class="info-strip">
+                            <span>${t('givenDateLbl')} <strong>${escapeHTML(item.date)}</strong></span>
+                            <span>${t('returnPrefix')} <strong class="${overdue ? 'text-rose' : ''}">${item.returnDate ? escapeHTML(item.returnDate) : escapeHTML(t('noReturnDate'))}</strong></span>
+                        </div>
+
+                        <div class="card-actions">
+                            ${!item.settled ? `<button type="button" onclick="openPartialModal('${item.id}')" class="btn btn-soft-brand btn-sm">${t('btnInstallment')}</button>` : ''}
+                            ${isGiven && !item.settled ? `<button type="button" onclick="sendWhatsApp('${item.id}')" class="btn btn-wa btn-sm">💬 WhatsApp</button>` : ''}
+                            <button type="button" onclick="toggleSettle('${item.id}')" class="btn btn-sm ${item.settled ? 'btn-soft' : 'btn-emerald'}" style="flex:1;">
+                                ${item.settled ? t('btnMarkPending') : t('btnMarkSettled')}
+                            </button>
+                            <button type="button" onclick="editUdhaar('${item.id}')" class="btn btn-soft btn-sm" title="Edit">✏️</button>
+                            <button type="button" onclick="confirmDelete('udhaar', '${item.id}')" class="btn btn-soft-rose btn-sm" title="Delete">🗑️</button>
+                        </div>
+                    </div>`;
+            }).join('');
+        }
+
+        function sendWhatsApp(id) {
+            const item = state.udhaar.find(u => u.id === id);
+            if (!item) return;
+            const m = calcUdhaarMetrics(item);
+            const rawAmt = '₹' + Number(m.totalDue).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+            const hasReturnDate = Boolean(item.returnDate);
+
+            let msg = '';
+            if (getLang() === 'en') {
+                msg = hasReturnDate
+                    ? `Hello ${item.person}, gentle reminder regarding our pending balance of ${rawAmt} (Return date: ${item.returnDate}). Please let me know when convenient. Thank you!`
+                    : `Hello ${item.person}, gentle reminder regarding our pending balance of ${rawAmt} (Given on: ${item.date}). Please let me know when convenient. Thank you!`;
+            } else {
+                msg = hasReturnDate
+                    ? `નમસ્તે ${item.person}, આપણા બાકી હિસાબ ${rawAmt} (રિટર્ન ડેટ: ${item.returnDate}) ની યાદ અપાવવા માટે આ મેસેજ કર્યો છે. અનુકૂળતાએ જણાવજો. આભાર!`
+                    : `નમસ્તે ${item.person}, આપણા બાકી હિસાબ ${rawAmt} (આપેલ તારીખ: ${item.date}) ની યાદ અપાવવા માટે આ મેસેજ કર્યો છે. અનુકૂળતાએ જણાવજો. આભાર!`;
+            }
+
+            item.lastRemindedDate = getTodayISO();
+            saveState();
+
+            const phone = cleanPhoneNumber(item.phone);
+            const waPhone = phone.length === 10 ? '91' + phone : phone;
+            const url = waPhone
+                ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`
+                : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+            window.open(url, '_blank');
+        }
+
+        /* 3. IPO FUND TRACKER TAB */
+        function setIpoFilter(f) { ipoFilter = f; renderIPO(); }
+
+        function renderIPO() {
+            document.querySelectorAll('.ipo-filter-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.ipofilter === ipoFilter);
+            });
+
+            const ipos = state.ipos || [];
+            const activeIpos = ipos.filter(i => i.status === 'active');
+            const zeroIpos = ipos.filter(i => i.status !== 'active');
+            const activeTotal = activeIpos.reduce((s, i) => s + Number(i.amount), 0);
+
+            document.getElementById('ipo-active-total').textContent = formatINR(activeTotal);
+            document.getElementById('ipo-active-count').textContent = `${activeIpos.length} ${t('ipoActiveCountSuffix')}`;
+            document.getElementById('ipo-zero-count').textContent = zeroIpos.length;
+
+            // Person-wise pending balance chips
+            const byPerson = {};
+            activeIpos.forEach(i => {
+                byPerson[i.person] = (byPerson[i.person] || 0) + Number(i.amount);
+            });
+            const personEntries = Object.entries(byPerson).sort((a, b) => b[1] - a[1]);
+            const summaryCard = document.getElementById('ipo-person-summary-card');
+            if (personEntries.length > 0) {
+                summaryCard.style.display = 'block';
+                document.getElementById('ipo-person-chips').innerHTML = personEntries.map(([name, amt]) => `
+                    <span class="badge badge-purple" style="padding:5px 10px; font-size:12px;">
+                        ${escapeHTML(name)}: ${formatINR(amt)}
+                    </span>
+                `).join('');
+            } else {
+                summaryCard.style.display = 'none';
+            }
+
+            const q = (document.getElementById('ipo-search').value || '').toLowerCase().trim();
+            let items = [...ipos];
+            if (ipoFilter !== 'all') items = items.filter(i => i.status === ipoFilter);
+            if (q) {
+                items = items.filter(i =>
+                    (i.person || '').toLowerCase().includes(q) ||
+                    (i.ipoName || '').toLowerCase().includes(q) ||
+                    (i.note || '').toLowerCase().includes(q)
+                );
+            }
+
+            // Active first, then newest given date
+            items.sort((a, b) => {
+                const aAct = a.status === 'active' ? 0 : 1;
+                const bAct = b.status === 'active' ? 0 : 1;
+                return aAct - bAct || (b.givenDate || '').localeCompare(a.givenDate || '');
+            });
+
+            const container = document.getElementById('ipo-list');
+            if (items.length === 0) {
+                container.innerHTML = `<div class="card empty-state" style="grid-column:1/-1;">${t('noEntryFound')}</div>`;
+                return;
+            }
+
+            container.innerHTML = items.map(item => {
+                const isActive = item.status === 'active';
+                const isReturned = item.status === 'returned';
+                const badgeHtml = isActive
+                    ? `<span class="badge badge-purple">${t('ipoBadgeActive')}</span>`
+                    : isReturned
+                        ? `<span class="badge badge-emerald">${t('ipoBadgeReturned')}</span>`
+                        : `<span class="badge badge-amber">${t('ipoBadgeReinvested')}</span>`;
+
+                return `
+                    <div class="card udhaar-card ${!isActive ? 'settled' : ''}">
+                        <div class="udhaar-top">
+                            <div style="min-width:0;">
+                                <div class="badge-group">${badgeHtml}</div>
+                                <h3 class="item-title" style="font-size:16px;">${escapeHTML(item.person)}</h3>
+                                <p class="item-meta" style="font-weight:600; color:var(--brand-600); margin-top:2px;">📈 ${escapeHTML(item.ipoName)}</p>
+                                ${item.reinvestedTo ? `<p class="item-meta" style="margin-top:2px;">${t('ipoReinvestedToLbl')} <strong>${escapeHTML(item.reinvestedTo)}</strong></p>` : ''}
+                                ${item.note ? `<p class="item-meta" style="margin-top:2px;">${escapeHTML(item.note)}</p>` : ''}
+                            </div>
+                            <div class="row-right">
+                                <p style="font-size:19px; font-weight:700;" class="${isActive ? 'text-purple' : 'text-emerald'}">
+                                    ${isActive ? formatINR(item.amount) : '₹0'}
+                                </p>
+                                ${!isActive ? `<p class="item-meta">${t('principalLbl')} ${formatINR(item.amount)}</p>` : ''}
+                            </div>
+                        </div>
+
+                        <div class="info-strip">
+                            <span>${t('givenDateLbl')} <strong>${escapeHTML(item.givenDate)}</strong></span>
+                            ${item.returnDate ? `<span>${t('ipoReturnDateLbl')} <strong class="text-emerald">${escapeHTML(item.returnDate)}</strong></span>` : ''}
+                        </div>
+
+                        <div class="card-actions">
+                            ${isActive ? `
+                                <button type="button" onclick="openIpoReturnModal('${item.id}')" class="btn btn-emerald btn-sm" style="flex:1;">${t('btnIpoReturn')}</button>
+                                <button type="button" onclick="openIpoReinvestModal('${item.id}')" class="btn btn-purple btn-sm" style="flex:1;">${t('btnIpoReinvest')}</button>
+                            ` : `
+                                <button type="button" onclick="reopenIpo('${item.id}')" class="btn btn-soft btn-sm" style="flex:1;">${t('btnIpoReopen')}</button>
+                            `}
+                            <button type="button" onclick="editIpo('${item.id}')" class="btn btn-soft btn-sm" title="Edit">✏️</button>
+                            <button type="button" onclick="confirmDelete('ipo', '${item.id}')" class="btn btn-soft-rose btn-sm" title="Delete">🗑️</button>
+                        </div>
+                    </div>`;
+            }).join('');
+        }
+
+        function refreshIpoDatalists() {
+            const persons = [...new Set((state.ipos || []).map(i => i.person).filter(Boolean))];
+            const ipoNames = [...new Set((state.ipos || []).map(i => i.ipoName).filter(Boolean))];
+            document.getElementById('ipo-person-datalist').innerHTML = persons.map(p => `<option value="${escapeHTML(p)}">`).join('');
+            document.getElementById('ipo-name-datalist').innerHTML = ipoNames.map(n => `<option value="${escapeHTML(n)}">`).join('');
+        }
+
+        function openIpoModal() {
+            document.getElementById('form-ipo').reset();
+            document.getElementById('ipo-edit-id').value = '';
+            document.getElementById('modal-ipo-title').textContent = t('modalIpoTitle');
+            document.getElementById('ipo-amount').value = '15000';
+            document.getElementById('ipo-date').value = getTodayISO();
+            refreshIpoDatalists();
+            openModal('modal-ipo');
+        }
+
+        function editIpo(id) {
+            const item = (state.ipos || []).find(i => i.id === id);
+            if (!item) return;
+            openIpoModal();
+            document.getElementById('ipo-edit-id').value = item.id;
+            document.getElementById('modal-ipo-title').textContent = t('modalIpoEditTitle');
+            document.getElementById('ipo-person').value = item.person || '';
+            document.getElementById('ipo-name').value = item.ipoName || '';
+            document.getElementById('ipo-amount').value = item.amount;
+            document.getElementById('ipo-date').value = item.givenDate || getTodayISO();
+            document.getElementById('ipo-note').value = item.note || '';
+        }
+
+        function saveIpo(e) {
+            e.preventDefault();
+            if (!Array.isArray(state.ipos)) state.ipos = [];
+            const editId = document.getElementById('ipo-edit-id').value;
+            const person = document.getElementById('ipo-person').value.trim();
+            const ipoName = document.getElementById('ipo-name').value.trim();
+            const amount = Number(document.getElementById('ipo-amount').value);
+            const givenDate = document.getElementById('ipo-date').value;
+            const note = document.getElementById('ipo-note').value.trim();
+
+            if (editId) {
+                const existing = state.ipos.find(i => i.id === editId);
+                if (existing) {
+                    existing.person = person;
+                    existing.ipoName = ipoName;
+                    existing.amount = amount;
+                    existing.givenDate = givenDate;
+                    existing.note = note;
+                }
+                saveState();
+                closeModal('modal-ipo');
+                showToast(t('toastUpdated'));
+                return;
+            }
+
+            state.ipos.unshift({
+                id: 'ipo_' + Date.now(),
+                person,
+                ipoName,
+                amount,
+                givenDate,
+                returnDate: '',
+                status: 'active',
+                reinvestedTo: '',
+                note
+            });
+            saveState();
+            closeModal('modal-ipo');
+            showToast(t('toastIpoSaved'));
+        }
+
+        function openIpoReturnModal(id) {
+            const item = (state.ipos || []).find(i => i.id === id);
+            if (!item) return;
+            document.getElementById('ipo-return-id').value = id;
+            document.getElementById('ipo-return-info').textContent = `${item.person} • ${item.ipoName} (${formatINR(item.amount)})`;
+            document.getElementById('ipo-return-date').value = getTodayISO();
+            document.getElementById('ipo-return-note').value = item.note || '';
+            openModal('modal-ipo-return');
+        }
+
+        function saveIpoReturn(e) {
+            e.preventDefault();
+            const id = document.getElementById('ipo-return-id').value;
+            const item = (state.ipos || []).find(i => i.id === id);
+            if (!item) return;
+            item.status = 'returned';
+            item.returnDate = document.getElementById('ipo-return-date').value;
+            const note = document.getElementById('ipo-return-note').value.trim();
+            if (note) item.note = note;
+            saveState();
+            closeModal('modal-ipo-return');
+            showToast(t('toastIpoReturned'));
+        }
+
+        function openIpoReinvestModal(id) {
+            const item = (state.ipos || []).find(i => i.id === id);
+            if (!item) return;
+            refreshIpoDatalists();
+            document.getElementById('ipo-reinvest-id').value = id;
+            document.getElementById('ipo-reinvest-info').textContent = `${item.person} • ${item.ipoName} (${formatINR(item.amount)})`;
+            document.getElementById('ipo-reinvest-name').value = '';
+            document.getElementById('ipo-reinvest-amount').value = item.amount;
+            document.getElementById('ipo-reinvest-date').value = getTodayISO();
+            openModal('modal-ipo-reinvest');
+        }
+
+        function saveIpoReinvest(e) {
+            e.preventDefault();
+            const id = document.getElementById('ipo-reinvest-id').value;
+            const oldItem = (state.ipos || []).find(i => i.id === id);
+            if (!oldItem) return;
+
+            const newIpoName = document.getElementById('ipo-reinvest-name').value.trim();
+            const newAmt = Number(document.getElementById('ipo-reinvest-amount').value);
+            const newDate = document.getElementById('ipo-reinvest-date').value;
+
+            // Zero out old IPO
+            oldItem.status = 'reinvested';
+            oldItem.returnDate = newDate;
+            oldItem.reinvestedTo = newIpoName;
+
+            // Create new active IPO entry for the same person
+            state.ipos.unshift({
+                id: 'ipo_' + Date.now(),
+                person: oldItem.person,
+                ipoName: newIpoName,
+                amount: newAmt,
+                givenDate: newDate,
+                returnDate: '',
+                status: 'active',
+                reinvestedTo: '',
+                note: `Reinvested from ${oldItem.ipoName}`
+            });
+
+            saveState();
+            closeModal('modal-ipo-reinvest');
+            showToast(t('toastIpoReinvested'));
+        }
+
+        function reopenIpo(id) {
+            const item = (state.ipos || []).find(i => i.id === id);
+            if (!item) return;
+            item.status = 'active';
+            item.returnDate = '';
+            item.reinvestedTo = '';
+            saveState();
+            showToast(t('toastIpoReopened'));
+        }
+
+        function exportIpoCSV() {
+            const rows = state.ipos || [];
+            if (rows.length === 0) { showToast(t('toastNoIpoData')); return; }
+
+            let csv = `\uFEFF${t('ipoCsvHeader')}\n`;
+            rows.forEach(r => {
+                const pendingBal = r.status === 'active' ? r.amount : 0;
+                const statusLbl = r.status === 'active' ? t('ipoBadgeActive') : (r.status === 'returned' ? t('ipoBadgeReturned') : t('ipoBadgeReinvested'));
+                csv += `"${(r.person||'').replace(/"/g,'""')}","${(r.ipoName||'').replace(/"/g,'""')}","${r.amount}","${pendingBal}","${r.givenDate||''}","${r.returnDate||''}","${statusLbl}","${(r.reinvestedTo||'').replace(/"/g,'""')}","${(r.note||'').replace(/"/g,'""')}"\n`;
+            });
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `maro-hisab-ipo-${getTodayISO()}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast(t('toastCsvDone'));
+        }
+
+        /* 4. ACCOUNTS & INVESTMENTS */
+        function renderAccounts() {
+            const banks = state.accounts.filter(a => a.category === 'bank');
+            const invs = state.accounts.filter(a => a.category === 'investment');
+
+            document.getElementById('bank-list').innerHTML = banks.length === 0
+                ? `<p class="empty-state" style="grid-column:1/-1;">${t('noBankMsg')}</p>`
+                : banks.map(acc => `
+                    <div class="acc-card">
+                        <div>
+                            <p class="item-title">${escapeHTML(acc.name)}</p>
+                            <p style="font-size:19px; font-weight:700; margin-top:3px;" class="text-blue">${formatINR(acc.balance)}</p>
+                        </div>
+                        <div class="acc-actions">
+                            <button type="button" onclick="editAccount('${acc.id}')" class="icon-btn" title="Edit">✏️</button>
+                            <button type="button" onclick="confirmDelete('account', '${acc.id}')" class="icon-btn danger" title="Delete">🗑️</button>
+                        </div>
+                    </div>`).join('');
+
+            document.getElementById('investment-list').innerHTML = invs.length === 0
+                ? `<p class="empty-state" style="grid-column:1/-1;">${t('noInvMsg')}</p>`
+                : invs.map(acc => `
+                    <div class="acc-card inv">
+                        <div>
+                            <p class="item-title">${escapeHTML(acc.name)}</p>
+                            <p style="font-size:19px; font-weight:700; margin-top:3px;" class="text-purple">${formatINR(acc.balance)}</p>
+                        </div>
+                        <div class="acc-actions">
+                            <button type="button" onclick="editAccount('${acc.id}')" class="icon-btn" title="Edit">✏️</button>
+                            <button type="button" onclick="confirmDelete('account', '${acc.id}')" class="icon-btn danger" title="Delete">🗑️</button>
+                        </div>
+                    </div>`).join('');
+        }
+
+        /* 5. INCOME & EXPENSES */
+        function setTxTypeFilter(f) { txTypeFilter = f; renderTransactions(); }
+
+        function renderTransactions() {
+            document.querySelectorAll('.tx-filter-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.txfilter === txTypeFilter);
+            });
+
+            const monthVal = document.getElementById('tx-month-filter').value || getTodayISO().slice(0, 7);
+            const q = (document.getElementById('tx-search').value || '').toLowerCase().trim();
+
+            const monthItems = state.transactions.filter(tx => (tx.date || '').startsWith(monthVal));
+            const incTotal = monthItems.filter(tx => tx.type === 'income').reduce((s, tx) => s + Number(tx.amount), 0);
+            const expTotal = monthItems.filter(tx => tx.type === 'expense').reduce((s, tx) => s + Number(tx.amount), 0);
+
+            document.getElementById('tx-month-inc').textContent = formatINR(incTotal);
+            document.getElementById('tx-month-exp').textContent = formatINR(expTotal);
+            const netEl = document.getElementById('tx-month-net');
+            netEl.textContent = formatINR(incTotal - expTotal);
+            netEl.className = `stat-value ${(incTotal - expTotal) >= 0 ? 'text-emerald' : 'text-rose'}`;
+
+            let filtered = [...monthItems];
+            if (txTypeFilter !== 'all') filtered = filtered.filter(tx => tx.type === txTypeFilter);
+            if (q) {
+                filtered = filtered.filter(tx =>
+                    (tx.title || '').toLowerCase().includes(q) ||
+                    (tx.note || '').toLowerCase().includes(q) ||
+                    (tx.category || '').toLowerCase().includes(q)
+                );
+            }
+            filtered.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+            const container = document.getElementById('tx-list');
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="empty-state">${t('noTxMsg')}</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(tx => {
+                const isInc = tx.type === 'income';
+                const accName = tx.accountId ? (state.accounts.find(a => a.id === tx.accountId)?.name || '') : '';
+                return `
+                    <div class="tx-row">
+                        <div class="row-left">
+                            <div class="stat-icon ${isInc ? 'bg-emerald-soft' : 'bg-rose-soft'}" style="font-weight:700;">
+                                ${isInc ? '↓' : '↑'}
+                            </div>
+                            <div style="min-width:0;">
+                                <p class="item-title truncate">${escapeHTML(tx.title)}</p>
+                                <p class="item-meta">
+                                    ${escapeHTML(tx.date)} • ${escapeHTML(translateCategory(tx.category))}
+                                    ${accName ? ` • ${escapeHTML(accName)}` : ''}
+                                    ${tx.note ? ` • ${escapeHTML(tx.note)}` : ''}
+                                </p>
+                            </div>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+                            <span class="item-title ${isInc ? 'text-emerald' : 'text-rose'}">${isInc ? '+' : '-'}${formatINR(tx.amount)}</span>
+                            <button type="button" onclick="editTx('${tx.id}')" class="icon-btn" title="Edit">✏️</button>
+                            <button type="button" onclick="confirmDelete('tx', '${tx.id}')" class="icon-btn danger" title="Delete">🗑️</button>
+                        </div>
+                    </div>`;
+            }).join('');
+        }
+
+        /* ==================== MODAL HANDLERS ==================== */
+        function openModal(id) { document.getElementById(id).classList.add('open'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+        function updateUdhaarFreqOptions() {
+            const sel = document.getElementById('udhaar-freq');
+            if (!sel) return;
+            sel.innerHTML = `
+                <option value="none">${escapeHTML(t('freqNone'))}</option>
+                <option value="daily">${escapeHTML(t('freqDaily'))}</option>
+                <option value="3days">${escapeHTML(t('freq3Days'))}</option>
+                <option value="weekly">${escapeHTML(t('freqWeekly'))}</option>
+                <option value="monthly">${escapeHTML(t('freqMonthly'))}</option>
+            `;
+        }
+
+        function openUdhaarModal(defaultType = 'given') {
+            document.getElementById('form-udhaar').reset();
+            document.getElementById('udhaar-edit-id').value = '';
+            document.getElementById('modal-udhaar-title').textContent = t('modalUdhaarTitle');
+            const r = document.querySelector(`input[name="udhaarType"][value="${defaultType}"]`);
+            if (r) r.checked = true;
+            document.getElementById('udhaar-date').value = getTodayISO();
+            document.getElementById('udhaar-return-date').value = '';
+            document.getElementById('udhaar-interest').value = '0';
+            updateUdhaarFreqOptions();
+            openModal('modal-udhaar');
+        }
+
+        function editUdhaar(id) {
+            const item = state.udhaar.find(u => u.id === id);
+            if (!item) return;
+            openUdhaarModal(item.type);
+            document.getElementById('udhaar-edit-id').value = item.id;
+            document.getElementById('modal-udhaar-title').textContent = t('modalUdhaarEditTitle');
+            document.getElementById('udhaar-person').value = item.person || '';
+            document.getElementById('udhaar-phone').value = item.phone || '';
+            document.getElementById('udhaar-amount').value = item.amount;
+            document.getElementById('udhaar-interest').value = item.interestRate || 0;
+            document.getElementById('udhaar-date').value = item.date || getTodayISO();
+            document.getElementById('udhaar-return-date').value = item.returnDate || '';
+            document.getElementById('udhaar-freq').value = item.reminderFreq || 'none';
+            document.getElementById('udhaar-notes').value = item.notes || '';
+        }
+
+        function saveUdhaar(e) {
+            e.preventDefault();
+            const editId = document.getElementById('udhaar-edit-id').value;
+            const type = document.querySelector('input[name="udhaarType"]:checked').value;
+            const person = document.getElementById('udhaar-person').value.trim();
+            const phone = cleanPhoneNumber(document.getElementById('udhaar-phone').value.trim());
+            const amount = Number(document.getElementById('udhaar-amount').value);
+            const interestRate = Number(document.getElementById('udhaar-interest').value) || 0;
+            const date = document.getElementById('udhaar-date').value;
+            const returnDate = document.getElementById('udhaar-return-date').value || '';
+            const reminderFreq = document.getElementById('udhaar-freq').value || 'none';
+            const notes = document.getElementById('udhaar-notes').value.trim();
+
+            if (person && phone) upsertSavedContact(person, phone);
+
+            if (editId) {
+                const existing = state.udhaar.find(u => u.id === editId);
+                if (existing) {
+                    existing.type = type;
+                    existing.person = person;
+                    existing.phone = phone;
+                    existing.amount = amount;
+                    existing.interestRate = interestRate;
+                    existing.date = date;
+                    existing.returnDate = returnDate;
+                    existing.reminderFreq = reminderFreq;
+                    existing.notes = notes;
+                }
+                saveState();
+                closeModal('modal-udhaar');
+                showToast(t('toastUpdated'));
+                return;
+            }
+
+            state.udhaar.unshift({
+                id: 'u_' + Date.now(),
+                type,
+                person,
+                phone,
+                amount,
+                paidAmount: 0,
+                payments: [],
+                interestRate,
+                date,
+                returnDate,
+                reminderFreq,
+                lastRemindedDate: '',
+                notes,
+                settled: false
+            });
+            saveState();
+            closeModal('modal-udhaar');
+            showToast(t('toastUdhaarSaved'));
+        }
+
+        /* ==================== PHONE CONTACT PICKER & VCF IMPORT ==================== */
+        function cleanPhoneNumber(raw) {
+            let digits = String(raw || '').replace(/\D/g, '');
+            if (digits.length === 12 && digits.startsWith('91')) digits = digits.slice(2);
+            if (digits.length === 11 && digits.startsWith('0')) digits = digits.slice(1);
+            return digits;
+        }
+
+        function upsertSavedContact(name, phone) {
+            if (!Array.isArray(state.contacts)) state.contacts = [];
+            const cleanPhone = cleanPhoneNumber(phone);
+            if (!name || !cleanPhone) return;
+            const existing = state.contacts.find(c => cleanPhoneNumber(c.phone) === cleanPhone);
+            if (existing) {
+                existing.name = name;
+                existing.phone = cleanPhone;
+            } else {
+                state.contacts.push({ name, phone: cleanPhone });
+            }
+        }
+
+        async function pickPhoneContact() {
+            if ('contacts' in navigator && 'ContactsManager' in window) {
+                try {
+                    const selected = await navigator.contacts.select(['name', 'tel'], { multiple: false });
+                    if (selected && selected.length > 0) {
+                        const c = selected[0];
+                        const name = (c.name && c.name[0]) ? c.name[0].trim() : '';
+                        const phone = (c.tel && c.tel[0]) ? cleanPhoneNumber(c.tel[0]) : '';
+                        if (name) document.getElementById('udhaar-person').value = name;
+                        if (phone) document.getElementById('udhaar-phone').value = phone;
+                        if (name && phone) {
+                            upsertSavedContact(name, phone);
+                            saveState();
+                        }
+                        showToast(t('toastContactPicked'));
+                        return;
+                    }
+                } catch (err) {
+                    if (err && err.name === 'AbortError') return;
+                }
+            }
+            showToast(t('toastContactNotSupported'));
+            openContactsModal();
+        }
+
+        function openContactsModal() {
+            state.udhaar.forEach(u => {
+                if (u.person && u.phone) upsertSavedContact(u.person, u.phone);
+            });
+            document.getElementById('contact-search').value = '';
+            renderContactsModal();
+            openModal('modal-contacts');
+        }
+
+        function renderContactsModal() {
+            const q = (document.getElementById('contact-search').value || '').toLowerCase().trim();
+            const list = (state.contacts || [])
+                .filter(c => !q || c.name.toLowerCase().includes(q) || String(c.phone).includes(q))
+                .sort((a, b) => a.name.localeCompare(b.name));
+
+            const container = document.getElementById('contacts-modal-list');
+            if (list.length === 0) {
+                container.innerHTML = `<div class="empty-state" style="padding:18px 10px;">${t('noContactsSaved')}</div>`;
+                return;
+            }
+
+            container.innerHTML = list.map(c => `
+                <button type="button" onclick="selectSavedContact('${escapeHTML(c.name).replace(/'/g, "\\'")}', '${escapeHTML(c.phone)}')" class="alert-row" style="width:100%; text-align:left; cursor:pointer;">
+                    <div class="row-left">
+                        <div class="avatar-circle bg-blue-soft" style="font-weight:700;">${escapeHTML(c.name.charAt(0).toUpperCase())}</div>
+                        <div style="min-width:0;">
+                            <p class="item-title truncate">${escapeHTML(c.name)}</p>
+                            <p class="item-meta">${escapeHTML(c.phone)}</p>
+                        </div>
+                    </div>
+                    <span class="badge badge-emerald">+</span>
+                </button>
+            `).join('');
+        }
+
+        function selectSavedContact(name, phone) {
+            document.getElementById('udhaar-person').value = name;
+            document.getElementById('udhaar-phone').value = phone;
+            closeModal('modal-contacts');
+            showToast(t('toastContactPicked'));
+        }
+
+        function importVCF(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                const text = String(e.target.result || '');
+                const cards = text.split(/BEGIN:VCARD/i).slice(1);
+                const imported = [];
+
+                cards.forEach(card => {
+                    const lines = card.replace(/\r\n[ \t]/g, '').split(/\r?\n/);
+                    let fn = '';
+                    let tel = '';
+                    lines.forEach(line => {
+                        if (/^FN[;:]/i.test(line)) {
+                            fn = line.split(':').slice(1).join(':').trim();
+                        } else if (!fn && /^N[;:]/i.test(line)) {
+                            fn = line.split(':').slice(1).join(':').replace(/;+/g, ' ').trim();
+                        } else if (!tel && /^TEL[;:]/i.test(line)) {
+                            tel = cleanPhoneNumber(line.split(':').slice(1).join(':'));
+                        }
+                    });
+                    if (fn && tel) {
+                        upsertSavedContact(fn, tel);
+                        imported.push({ name: fn, phone: tel });
+                    }
+                });
+
+                if (imported.length === 0) {
+                    showToast(t('toastVcfEmpty'));
+                } else {
+                    saveState();
+                    if (imported.length === 1) {
+                        selectSavedContact(imported[0].name, imported[0].phone);
+                    } else {
+                        renderContactsModal();
+                        showToast(`${imported.length} ${t('toastVcfImported')}`);
+                    }
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        // Partial Payment
+        function openPartialModal(id) {
+            const item = state.udhaar.find(u => u.id === id);
+            if (!item) return;
+            const m = calcUdhaarMetrics(item);
+            document.getElementById('partial-id').value = id;
+            document.getElementById('partial-info').textContent = `${item.person} — ${t('remPrincipalLbl')} ${formatINR(m.remainingPrincipal)}`;
+            document.getElementById('partial-amount').value = '';
+            document.getElementById('partial-date').value = getTodayISO();
+            openModal('modal-partial');
+        }
+
+        function savePartialPayment(e) {
+            e.preventDefault();
+            const id = document.getElementById('partial-id').value;
+            const amt = Number(document.getElementById('partial-amount').value);
+            const dt = document.getElementById('partial-date').value;
+            const item = state.udhaar.find(u => u.id === id);
+            if (!item) return;
+
+            item.paidAmount = (Number(item.paidAmount) || 0) + amt;
+            if (!item.payments) item.payments = [];
+            item.payments.push({ amount: amt, date: dt });
+            if (item.paidAmount >= Number(item.amount)) item.settled = true;
+            saveState();
+            closeModal('modal-partial');
+            showToast(item.settled ? t('toastPartialSettled') : t('toastPartialSaved'));
+        }
+
+        function toggleSettle(id) {
+            const item = state.udhaar.find(u => u.id === id);
+            if (!item) return;
+            item.settled = !item.settled;
+            if (!item.settled && item.paidAmount >= item.amount) item.paidAmount = 0;
+            saveState();
+            showToast(item.settled ? t('toastSettled') : t('toastPending'));
+        }
+
+        // Accounts
+        function openAccountModal(category) {
+            document.getElementById('form-account').reset();
+            document.getElementById('account-category').value = category;
+            document.getElementById('account-edit-id').value = '';
+            document.getElementById('modal-account-title').textContent = category === 'bank' ? t('newBankTitle') : t('newInvTitle');
+            openModal('modal-account');
+        }
+
+        function editAccount(id) {
+            const acc = state.accounts.find(a => a.id === id);
+            if (!acc) return;
+            openAccountModal(acc.category);
+            document.getElementById('modal-account-title').textContent = t('updateBalTitle');
+            document.getElementById('account-edit-id').value = acc.id;
+            document.getElementById('account-name').value = acc.name;
+            document.getElementById('account-balance').value = acc.balance;
+        }
+
+        function saveAccount(e) {
+            e.preventDefault();
+            const editId = document.getElementById('account-edit-id').value;
+            const category = document.getElementById('account-category').value;
+            const name = document.getElementById('account-name').value.trim();
+            const balance = Number(document.getElementById('account-balance').value);
+            if (editId) {
+                const acc = state.accounts.find(a => a.id === editId);
+                if (acc) { acc.name = name; acc.balance = balance; }
+            } else {
+                state.accounts.push({ id: 'a_' + Date.now(), category, name, balance });
+            }
+            saveState();
+            closeModal('modal-account');
+            showToast(t('toastSaved'));
+        }
+
+        // Income / Expense + Auto Bank Update
+        function updateTxCategoryOptions() {
+            const type = document.querySelector('input[name="txType"]:checked').value;
+            const cats = type === 'income' ? INCOME_CATS : EXPENSE_CATS;
+            document.getElementById('tx-category').innerHTML = cats.map(c => `<option value="${c}">${escapeHTML(translateCategory(c))}</option>`).join('');
+        }
+
+        function openTxModal(defaultType = 'expense') {
+            document.getElementById('form-tx').reset();
+            document.getElementById('tx-edit-id').value = '';
+            document.getElementById('modal-tx-title').textContent = t('modalTxTitle');
+            const r = document.querySelector(`input[name="txType"][value="${defaultType}"]`);
+            if (r) r.checked = true;
+            document.getElementById('tx-date').value = getTodayISO();
+            updateTxCategoryOptions();
+
+            const banks = state.accounts.filter(a => a.category === 'bank');
+            document.getElementById('tx-account').innerHTML = `<option value="">${escapeHTML(t('cashNoBank'))}</option>` +
+                banks.map(b => `<option value="${b.id}">${escapeHTML(b.name)}</option>`).join('');
+            openModal('modal-tx');
+        }
+
+        function editTx(id) {
+            const tx = state.transactions.find(item => item.id === id);
+            if (!tx) return;
+            openTxModal(tx.type);
+            document.getElementById('tx-edit-id').value = tx.id;
+            document.getElementById('modal-tx-title').textContent = t('modalTxEditTitle');
+            document.getElementById('tx-title').value = tx.title || '';
+            document.getElementById('tx-amount').value = tx.amount;
+            document.getElementById('tx-date').value = tx.date || getTodayISO();
+            document.getElementById('tx-category').value = tx.category || '';
+            document.getElementById('tx-account').value = tx.accountId || '';
+            document.getElementById('tx-note').value = tx.note || '';
+        }
+
+        function saveTx(e) {
+            e.preventDefault();
+            const editId = document.getElementById('tx-edit-id').value;
+            const type = document.querySelector('input[name="txType"]:checked').value;
+            const title = document.getElementById('tx-title').value.trim();
+            const amount = Number(document.getElementById('tx-amount').value);
+            const date = document.getElementById('tx-date').value;
+            const category = document.getElementById('tx-category').value;
+            const accountId = document.getElementById('tx-account').value;
+            const note = document.getElementById('tx-note').value.trim();
+
+            if (editId) {
+                const existing = state.transactions.find(item => item.id === editId);
+                if (existing) {
+                    // Reverse old bank balance effect first
+                    if (existing.accountId) {
+                        const oldBank = state.accounts.find(a => a.id === existing.accountId);
+                        if (oldBank) {
+                            oldBank.balance = Number(oldBank.balance) + (existing.type === 'income' ? -Number(existing.amount) : Number(existing.amount));
+                        }
+                    }
+                    // Apply new bank balance effect
+                    if (accountId) {
+                        const newBank = state.accounts.find(a => a.id === accountId);
+                        if (newBank) {
+                            newBank.balance = Number(newBank.balance) + (type === 'income' ? amount : -amount);
+                        }
+                    }
+                    existing.type = type;
+                    existing.title = title;
+                    existing.amount = amount;
+                    existing.date = date;
+                    existing.category = category;
+                    existing.accountId = accountId;
+                    existing.note = note;
+                }
+                saveState();
+                closeModal('modal-tx');
+                showToast(t('toastUpdated'));
+                return;
+            }
+
+            if (accountId) {
+                const bank = state.accounts.find(a => a.id === accountId);
+                if (bank) bank.balance = Number(bank.balance) + (type === 'income' ? amount : -amount);
+            }
+
+            state.transactions.unshift({
+                id: 't_' + Date.now(),
+                type,
+                title,
+                amount,
+                date,
+                category,
+                accountId,
+                note
+            });
+            saveState();
+            closeModal('modal-tx');
+            showToast(accountId ? t('toastTxBankUpdated') : t('toastTxSaved'));
+        }
+
+        /* ==================== EXPORT CSV & JSON BACKUP ==================== */
+        function exportCSV() {
+            const monthVal = document.getElementById('tx-month-filter').value || getTodayISO().slice(0, 7);
+            const rows = state.transactions.filter(tx => (tx.date || '').startsWith(monthVal));
+            if (rows.length === 0) { showToast(t('toastNoMonthData')); return; }
+
+            let csv = `\uFEFF${t('csvHeader')}\n`;
+            rows.forEach(r => {
+                const typeLabel = r.type === 'income' ? t('csvIncome') : t('csvExpense');
+                csv += `"${r.date}","${typeLabel}","${(r.title||'').replace(/"/g,'""')}","${translateCategory(r.category)}","${r.amount}","${(r.note||'').replace(/"/g,'""')}"\n`;
+            });
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `maro-hisab-${monthVal}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast(t('toastCsvDone'));
+        }
+
+        function exportBackup() {
+            const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `maro-hisab-backup-${getTodayISO()}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            closeModal('modal-settings');
+            showToast(t('toastBackupDone'));
+        }
+
+        function importBackup(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (parsed && Array.isArray(parsed.udhaar) && Array.isArray(parsed.accounts)) {
+                        if (!parsed.transactions) parsed.transactions = parsed.expenses ? parsed.expenses.map(x => ({ ...x, type: 'expense', accountId: '' })) : [];
+                        if (!parsed.settings) parsed.settings = { theme: 'light', pin: '', lang: 'gu' };
+                        if (!parsed.settings.lang) parsed.settings.lang = 'gu';
+                        if (!Array.isArray(parsed.contacts)) parsed.contacts = [];
+                        if (!Array.isArray(parsed.ipos)) parsed.ipos = [];
+                        state = parsed;
+                        applyTheme();
+                        applyLanguage();
+                        saveState();
+                        closeModal('modal-settings');
+                        showToast(t('toastRestored'));
+                    } else showToast(t('toastInvalidFile'));
+                } catch { showToast(t('toastReadError')); }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        /* ==================== DELETE, CLEAR ALL & RESET ==================== */
+        let pendingConfirm = null;
+
+        function confirmDelete(type, id) {
+            document.getElementById('confirm-title').textContent = t('deleteTitle');
+            document.getElementById('confirm-message').textContent = t('deleteMsg');
+            pendingConfirm = () => {
+                if (type === 'udhaar') state.udhaar = state.udhaar.filter(u => u.id !== id);
+                if (type === 'ipo') state.ipos = (state.ipos || []).filter(i => i.id !== id);
+                if (type === 'account') state.accounts = state.accounts.filter(a => a.id !== id);
+                if (type === 'tx') {
+                    const tx = state.transactions.find(tx => tx.id === id);
+                    if (tx && tx.accountId) {
+                        const bank = state.accounts.find(a => a.id === tx.accountId);
+                        if (bank) bank.balance = Number(bank.balance) + (tx.type === 'income' ? -Number(tx.amount) : Number(tx.amount));
+                    }
+                    state.transactions = state.transactions.filter(tx => tx.id !== id);
+                }
+                saveState();
+                showToast(t('toastDeleted'));
+            };
+            openModal('modal-confirm');
+        }
+
+        function openResetModal() {
+            document.getElementById('confirm-title').textContent = t('resetTitle');
+            document.getElementById('confirm-message').textContent = t('resetMsg');
+            pendingConfirm = () => {
+                const currentLang = getLang();
+                state = getSampleData();
+                state.settings.lang = currentLang;
+                applyTheme();
+                applyLanguage();
+                saveState();
+                showToast(t('toastResetDone'));
+            };
+            openModal('modal-confirm');
+        }
+
+        function openClearAllModal() {
+            document.getElementById('confirm-title').textContent = t('clearAllTitle');
+            document.getElementById('confirm-message').textContent = t('clearAllMsg');
+            pendingConfirm = () => {
+                const currentSettings = { ...(state.settings || { theme: 'light', pin: '', lang: 'gu' }) };
+                state = {
+                    udhaar: [],
+                    accounts: [],
+                    transactions: [],
+                    contacts: [],
+                    ipos: [],
+                    settings: currentSettings
+                };
+                applyTheme();
+                applyLanguage();
+                saveState();
+                showToast(t('toastClearedAll'));
+            };
+            openModal('modal-confirm');
+        }
+
+        document.getElementById('confirm-action-btn').addEventListener('click', () => {
+            if (pendingConfirm) pendingConfirm();
+            pendingConfirm = null;
+            closeModal('modal-confirm');
+        });
+
+        document.querySelectorAll('.modal-backdrop').forEach(m => {
+            m.addEventListener('click', e => { if (e.target === m) closeModal(m.id); });
+        });
+
+        /* ==================== INIT ==================== */
+        window.onload = function () {
+            document.getElementById('tx-month-filter').value = getTodayISO().slice(0, 7);
+            applyTheme();
+            applyLanguage();
+            checkPinOnLoad();
+            switchTab('dashboard');
+            renderAll();
+        };
+    </script>
+</body>
+</html>
