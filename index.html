@@ -6,10 +6,14 @@
     <meta name="theme-color" content="#4f46e5">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="મારો હિસાબ">
+    <meta name="apple-mobile-web-app-title" content="Money_Tracker">
     <meta name="mobile-web-app-capable" content="yes">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Cpath d='M48 32v-8H18a4 4 0 0 1 0-8h26v8M14 20v24a4 4 0 0 0 4 4h30v-8M42 32a4 4 0 0 0 0 8h8v-8Z' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-    <title>મારો હિસાબ Pro - ૧૦૦% ઓફલાઇન ફાઇનાન્સ ટ્રેકર</title>
+    <!-- iPhone Home Screen App Icon (Upload apple-touch-icon.png to GitHub Money-tracker root) -->
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <!-- Browser Tab Gold ₹ Coin SVG Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233730a3'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23facc15' stroke='%23fef08a' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23a16207' stroke-width='1.2' stroke-dasharray='2 2'/%3E%3Cg transform='translate(20 20)' fill='none' stroke='%23713f12' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h12M6 8h12M9 3c6.667 0 6.667 10 0 10H6l8.5 8'/%3E%3C/g%3E%3C/svg%3E">
+    <title>Money_Tracker - ૧૦૦% ઓફલાઇન ફાઇનાન્સ ટ્રેકર</title>
     <style>
         /* ==================== DESIGN TOKENS & THEMES ==================== */
         :root {
@@ -89,50 +93,93 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            padding-bottom: 84px;
+            padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px));
             line-height: 1.5;
             transition: background-color 0.2s, color 0.2s;
         }
 
-        button, input, select { font-family: inherit; }
-        button { cursor: pointer; border: none; background: none; color: inherit; }
+        button, input, select {
+            font-family: inherit;
+        }
 
-        .icon { width: 18px; height: 18px; display: inline-block; vertical-align: middle; flex-shrink: 0; }
-        .icon-sm { width: 15px; height: 15px; }
+        button {
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            color: inherit;
+        }
+
+        .icon { width: 19px; height: 19px; display: block; flex-shrink: 0; }
+        .icon-sm { width: 16px; height: 16px; }
         .icon-lg { width: 22px; height: 22px; }
 
-        /* ==================== HEADER ==================== */
+        /* ==================== HEADER & NAV ==================== */
         header {
             background: var(--bg-card);
             border-bottom: 1px solid var(--border-color);
             position: sticky;
             top: 0;
             z-index: 30;
+            padding-top: env(safe-area-inset-top, 0px);
         }
 
         .header-inner {
-            max-width: 1140px;
+            max-width: 1120px;
             margin: 0 auto;
-            padding: 0 14px;
-            height: 64px;
+            padding: 10px 14px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
         }
 
-        .brand-wrap { display: flex; align-items: center; gap: 10px; }
-
-        .brand-logo {
-            width: 38px; height: 38px; border-radius: 12px;
-            background: linear-gradient(135deg, #4f46e5, #6366f1);
-            color: #fff; display: flex; align-items: center; justify-content: center;
-            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+        .brand-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
         }
 
-        .brand-title { font-size: 17px; font-weight: 700; line-height: 1.2; }
-        .brand-sub { font-size: 11px; color: var(--text-muted); display: flex; align-items: center; gap: 5px; }
-        .offline-dot { width: 7px; height: 7px; background: var(--emerald-600); border-radius: 50%; display: inline-block; }
+        .brand-logo {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--brand-600), #6366f1);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+        }
+
+        .brand-title {
+            font-size: 16px;
+            font-weight: 800;
+            line-height: 1.2;
+            color: var(--text-main);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .brand-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .offline-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #10b981;
+            display: inline-block;
+            flex-shrink: 0;
+        }
 
         .desktop-nav {
             display: none;
@@ -144,34 +191,61 @@
         }
 
         .nav-btn-desktop {
-            padding: 8px 13px; border-radius: 9px; font-size: 13px; font-weight: 600;
-            color: var(--text-secondary); display: flex; align-items: center; gap: 6px;
-            transition: all 0.2s;
+            padding: 7px 14px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            transition: all 0.15s;
         }
+
         .nav-btn-desktop:hover { color: var(--text-main); }
         .nav-btn-desktop.active {
-            background: var(--bg-card); color: var(--brand-600);
-            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            background: var(--bg-card);
+            color: var(--brand-600);
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
         }
 
-        .header-actions { display: flex; align-items: center; gap: 3px; }
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }
 
         .icon-btn {
-            width: 36px; height: 36px; border-radius: 10px;
-            color: var(--text-muted); display: flex; align-items: center; justify-content: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
             transition: background 0.15s, color 0.15s;
+            font-size: 14px;
         }
-        .icon-btn:hover { background: var(--bg-subtle); color: var(--brand-600); }
+
+        .icon-btn:hover { background: var(--bg-subtle); color: var(--text-main); }
         .icon-btn.active-state { background: var(--brand-50); color: var(--brand-600); }
         .icon-btn.danger:hover { background: var(--rose-50); color: var(--rose-600); }
 
-        /* ==================== MAIN & TABS ==================== */
+        /* ==================== MAIN LAYOUT ==================== */
         main {
-            max-width: 1140px; width: 100%;
-            margin: 0 auto; padding: 18px 14px 0; flex: 1;
+            max-width: 1120px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 16px 14px;
+            flex: 1;
         }
 
-        .tab-content { display: none; flex-direction: column; gap: 18px; animation: fadeIn 0.2s ease-out; }
+        .tab-content {
+            display: none;
+            flex-direction: column;
+            gap: 16px;
+            animation: fadeIn 0.2s ease;
+        }
+
         .tab-content.active { display: flex; }
 
         @keyframes fadeIn {
@@ -180,195 +254,378 @@
         }
 
         /* ==================== CARDS & HERO ==================== */
-        .hero-card {
-            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #4338ca 100%);
-            border-radius: var(--radius-3xl); padding: 22px; color: #fff;
-            box-shadow: var(--shadow-lg); position: relative; overflow: hidden;
-        }
-
-        .hero-inner { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 16px; }
-        .hero-label { color: #c7d2fe; font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 7px; }
-        .hero-amount { font-size: 34px; font-weight: 700; margin-top: 4px; letter-spacing: -0.5px; }
-        .hero-formula { font-size: 11px; color: rgba(199, 210, 254, 0.8); margin-top: 4px; }
-        .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-
         .card {
-            background: var(--bg-card); border-radius: var(--radius-2xl);
-            padding: 16px; box-shadow: var(--shadow-card);
-            border: 1px solid var(--border-light);
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-2xl);
+            padding: 16px;
+            box-shadow: var(--shadow-card);
         }
+
+        .hero-card {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 52%, #4338ca 100%);
+            color: #ffffff;
+            border-radius: var(--radius-3xl);
+            padding: 20px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-card::after {
+            content: '';
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            background: rgba(129, 140, 248, 0.22);
+            border-radius: 50%;
+            top: -60px;
+            right: -60px;
+            filter: blur(28px);
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .hero-label { font-size: 13px; font-weight: 500; color: #c7d2fe; }
+        .hero-amount { font-size: 34px; font-weight: 800; letter-spacing: -0.02em; margin-top: 4px; line-height: 1.15; }
+        .hero-formula { font-size: 11px; color: rgba(224, 231, 255, 0.8); margin-top: 6px; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
         /* ==================== BUTTONS ==================== */
         .btn {
-            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-            padding: 9px 14px; border-radius: 11px; font-size: 13px; font-weight: 600;
-            transition: opacity 0.15s, transform 0.1s, background 0.15s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: all 0.15s;
+            white-space: nowrap;
         }
+
         .btn:active { transform: scale(0.97); }
-        .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 9px; }
-        .btn-glass { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.16); }
-        .btn-glass:hover { background: rgba(255,255,255,0.24); }
-        .btn-emerald { background: var(--emerald-600); color: #fff; }
-        .btn-emerald:hover { background: var(--emerald-700); }
+        .btn-sm { padding: 7px 12px; border-radius: 10px; font-size: 12px; }
+        .btn-full { width: 100%; }
+
+        .btn-glass {
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #ffffff;
+        }
+        .btn-glass:hover { background: rgba(255, 255, 255, 0.24); }
+
         .btn-brand { background: var(--brand-600); color: #fff; }
         .btn-brand:hover { background: var(--brand-700); }
-        .btn-blue { background: var(--blue-600); color: #fff; }
-        .btn-purple { background: var(--purple-600); color: #fff; }
+        .btn-emerald { background: var(--emerald-600); color: #fff; }
+        .btn-emerald:hover { background: var(--emerald-700); }
         .btn-rose { background: var(--rose-600); color: #fff; }
         .btn-rose:hover { background: var(--rose-700); }
+        .btn-blue { background: var(--blue-600); color: #fff; }
+        .btn-purple { background: var(--purple-600); color: #fff; }
+        .btn-dark { background: var(--text-main); color: var(--bg-card); }
         .btn-wa { background: var(--wa-green); color: #fff; }
-        .btn-wa:hover { opacity: 0.9; }
-        .btn-dark { background: #0f172a; color: #fff; }
-        [data-theme="dark"] .btn-dark { background: var(--brand-600); }
-        .btn-soft { background: var(--bg-subtle); color: var(--text-secondary); }
-        .btn-soft:hover { opacity: 0.85; }
-        .btn-soft-rose { background: var(--rose-50); color: var(--rose-600); }
-        .btn-soft-brand { background: var(--brand-50); color: var(--brand-600); }
-        .btn-full { width: 100%; padding: 12px 16px; }
 
-        /* ==================== GRIDS & STATS ==================== */
-        .summary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-        .stat-card { cursor: pointer; transition: border-color 0.2s, transform 0.15s; }
-        .stat-card:hover { border-color: var(--brand-100); transform: translateY(-1px); }
-        .stat-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-        .stat-label { font-size: 12px; font-weight: 500; color: var(--text-muted); }
-        .stat-icon { width: 32px; height: 32px; border-radius: 9px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-        .stat-value { font-size: 19px; font-weight: 700; margin-top: 8px; }
-        .stat-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+        .btn-soft { background: var(--bg-subtle); color: var(--text-secondary); }
+        .btn-soft:hover { background: var(--border-color); color: var(--text-main); }
+        .btn-soft-brand { background: var(--brand-50); color: var(--brand-600); }
+        .btn-soft-brand:hover { background: var(--brand-100); }
+        .btn-soft-rose { background: var(--rose-50); color: var(--rose-600); }
+        .btn-soft-rose:hover { background: var(--rose-100); }
+
+        /* ==================== STAT GRIDS & COLORS ==================== */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .stat-card {
+            cursor: pointer;
+            transition: border-color 0.15s, transform 0.15s;
+            padding: 14px;
+        }
+
+        .stat-card:hover { border-color: var(--brand-600); }
+        .stat-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+        .stat-label { font-size: 12px; font-weight: 600; color: var(--text-muted); line-height: 1.3; }
+        .stat-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            flex-shrink: 0;
+        }
+        .stat-value { font-size: 20px; font-weight: 800; color: var(--text-main); margin-top: 10px; line-height: 1.2; }
+        .stat-sub { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
 
         .bg-blue-soft { background: var(--blue-50); color: var(--blue-600); }
         .bg-purple-soft { background: var(--purple-50); color: var(--purple-600); }
         .bg-emerald-soft { background: var(--emerald-50); color: var(--emerald-600); }
         .bg-rose-soft { background: var(--rose-50); color: var(--rose-600); }
-        .bg-amber-soft { background: var(--amber-100); color: var(--amber-600); }
-        .bg-slate-soft { background: var(--bg-subtle); color: var(--text-muted); }
+        .bg-amber-soft { background: var(--amber-50); color: var(--amber-600); }
 
         .text-emerald { color: var(--emerald-600); }
         .text-rose { color: var(--rose-600); }
         .text-blue { color: var(--blue-600); }
         .text-purple { color: var(--purple-600); }
-        .text-amber { color: var(--amber-600); }
 
-        .dash-bottom-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
-        .cards-2col { display: grid; grid-template-columns: 1fr; gap: 14px; }
-        .cards-3col { display: grid; grid-template-columns: 1fr; gap: 14px; }
-
-        .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 10px; }
-        .section-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 7px; }
-        .link-btn { font-size: 12px; font-weight: 600; color: var(--brand-600); }
-
+        /* ==================== SECTIONS & LISTS ==================== */
+        .dash-bottom-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
         .stack-sm { display: flex; flex-direction: column; gap: 10px; }
 
-        /* ==================== ROWS, BADGES & PROGRESS ==================== */
-        .alert-row {
-            display: flex; align-items: center; justify-content: space-between;
-            padding: 11px 13px; border-radius: 12px;
-            background: var(--bg-muted); border: 1px solid var(--border-light); gap: 10px;
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
         }
+
+        .section-title { font-size: 15px; font-weight: 700; color: var(--text-main); }
+        .link-btn { font-size: 12px; font-weight: 700; color: var(--brand-600); }
+        .link-btn:hover { text-decoration: underline; }
+
+        .badge-group { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .badge-emerald { background: var(--emerald-50); color: var(--emerald-700); }
+        .badge-rose { background: var(--rose-50); color: var(--rose-700); }
+        .badge-rose-strong { background: var(--rose-100); color: var(--rose-700); }
+        .badge-slate { background: var(--bg-subtle); color: var(--text-secondary); }
+        .badge-amber { background: var(--amber-50); color: var(--amber-700); }
+        .badge-purple { background: var(--purple-50); color: var(--purple-600); }
+
+        .alert-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 11px 12px;
+            border-radius: 12px;
+            background: var(--bg-muted);
+            border: 1px solid var(--border-light);
+        }
+
         .alert-row.overdue { background: var(--rose-50); border-color: var(--rose-200); }
-        .row-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-        .avatar-circle { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-        .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .item-title { font-size: 14px; font-weight: 700; }
+        .row-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+        .row-right { text-align: right; flex-shrink: 0; }
+        .avatar-circle {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .item-title { font-size: 14px; font-weight: 700; color: var(--text-main); }
         .item-meta { font-size: 12px; color: var(--text-muted); }
         .item-meta.danger { color: var(--rose-600); font-weight: 600; }
-        .row-right { text-align: right; flex-shrink: 0; }
+        .truncate { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .line-through { text-decoration: line-through; opacity: 0.65; }
 
-        .badge {
-            display: inline-flex; align-items: center; gap: 4px;
-            font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+        /* ==================== DONUT CHART ==================== */
+        .chart-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
         }
-        .badge-emerald { background: var(--emerald-50); color: var(--emerald-600); }
-        .badge-rose { background: var(--rose-50); color: var(--rose-600); }
-        .badge-rose-strong { background: var(--rose-100); color: var(--rose-600); }
-        .badge-amber { background: var(--amber-50); color: var(--amber-600); }
-        .badge-purple { background: var(--purple-50); color: var(--purple-600); }
-        .badge-slate { background: var(--bg-subtle); color: var(--text-secondary); }
 
-        .progress-track {
-            width: 100%; height: 6px; background: var(--bg-subtle);
-            border-radius: 999px; overflow: hidden; margin-top: 6px;
+        .chart-legend { width: 100%; display: flex; flex-direction: column; gap: 8px; }
+        .legend-row { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--text-secondary); gap: 8px; }
+        .legend-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+        .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+        /* ==================== PAGE BANNERS, TOOLBARS & FILTERS ==================== */
+        .page-banner {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
         }
-        .progress-fill { height: 100%; background: var(--emerald-600); border-radius: 999px; transition: width 0.3s; }
 
-        /* ==================== SEARCH & FILTERS ==================== */
-        .toolbar { display: flex; flex-direction: column; gap: 10px; }
-        .search-wrap { position: relative; flex: 1; }
-        .search-wrap svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
-        .search-input {
-            width: 100%; padding: 10px 12px 10px 38px;
-            border-radius: 12px; border: 1px solid var(--border-color);
-            background: var(--bg-card); color: var(--text-main); font-size: 13px; outline: none;
-        }
-        .search-input:focus { border-color: var(--brand-600); }
-
-        .filter-bar { display: flex; align-items: center; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
-        .filter-bar::-webkit-scrollbar { display: none; }
-        .filter-btn {
-            padding: 7px 13px; border-radius: 10px; font-size: 12px; font-weight: 600;
-            white-space: nowrap; background: var(--bg-card); color: var(--text-secondary);
-            border: 1px solid var(--border-color);
-        }
-        .filter-btn.active { background: var(--brand-600); color: #fff; border-color: var(--brand-600); }
-
-        /* ==================== UDHAAR & IPO CARDS ==================== */
-        .page-banner { display: flex; flex-direction: column; gap: 12px; }
-        .page-banner h2 { font-size: 18px; font-weight: 700; }
+        .page-banner h2 { font-size: 17px; font-weight: 800; color: var(--text-main); }
         .page-banner p { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
 
-        .udhaar-card { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
-        .udhaar-card.settled { opacity: 0.76; }
+        .toolbar {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .search-wrap {
+            position: relative;
+            flex: 1;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-wrap svg {
+            position: absolute;
+            left: 12px;
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 10px 12px 10px 36px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-main);
+            font-size: 13px;
+            outline: none;
+        }
+
+        .search-input:focus { border-color: var(--brand-600); }
+
+        .filter-bar {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding-bottom: 2px;
+        }
+        .filter-bar::-webkit-scrollbar { display: none; }
+
+        .filter-btn {
+            padding: 7px 14px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 600;
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+            white-space: nowrap;
+            transition: all 0.15s;
+        }
+
+        .filter-btn.active {
+            background: var(--brand-600);
+            color: #fff;
+            border-color: var(--brand-600);
+        }
+
+        /* ==================== GRID CARDS ==================== */
+        .cards-2col { display: grid; grid-template-columns: 1fr; gap: 12px; }
+        .cards-3col { display: grid; grid-template-columns: 1fr; gap: 12px; }
+
+        .udhaar-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .udhaar-card.settled { opacity: 0.78; }
         .udhaar-card.overdue { border-color: var(--rose-200); }
+
         .udhaar-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-        .badge-group { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
-        .line-through { text-decoration: line-through; color: var(--text-muted); }
+
+        .progress-track {
+            height: 6px;
+            width: 100%;
+            background: var(--bg-subtle);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+        .progress-fill { height: 100%; background: var(--emerald-600); border-radius: 999px; }
 
         .info-strip {
-            display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between;
-            font-size: 12px; color: var(--text-muted);
-            background: var(--bg-muted); padding: 8px 11px; border-radius: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 8px 11px;
+            border-radius: 10px;
+            background: var(--bg-muted);
+            font-size: 12px;
+            color: var(--text-secondary);
         }
 
-        .card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+        .card-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
-        /* ==================== ACCOUNTS ==================== */
         .acc-card {
-            border: 1px solid var(--border-light); background: var(--bg-muted);
-            border-radius: 14px; padding: 14px;
-            display: flex; align-items: center; justify-content: space-between; gap: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 14px;
+            border-radius: 14px;
+            background: var(--bg-muted);
+            border: 1px solid var(--border-color);
         }
-        .acc-card.inv { background: var(--purple-50); }
-        .acc-actions { display: flex; flex-direction: column; gap: 3px; }
+        .acc-card.inv { background: var(--purple-50); border-color: var(--border-light); }
+        .acc-actions { display: flex; flex-direction: column; gap: 2px; }
 
-        /* ==================== CHART & TRANSACTIONS ==================== */
-        .chart-wrap { display: flex; flex-direction: column; align-items: center; gap: 16px; }
-        .chart-legend { width: 100%; display: flex; flex-direction: column; gap: 8px; }
-        .legend-row { display: flex; align-items: center; justify-content: space-between; font-size: 12px; }
-        .legend-left { display: flex; align-items: center; gap: 8px; }
-        .legend-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+        .tx-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
 
-        .tx-summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
         .tx-list { padding: 0; overflow: hidden; }
         .tx-row {
-            padding: 13px 15px; display: flex; align-items: center; justify-content: space-between;
-            gap: 10px; border-bottom: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 13px 15px;
+            border-bottom: 1px solid var(--border-light);
         }
         .tx-row:last-child { border-bottom: none; }
 
         .empty-state { text-align: center; padding: 30px 14px; color: var(--text-muted); font-size: 13px; }
 
-        /* ==================== MOBILE BOTTOM NAV ==================== */
+        /* ==================== MOBILE TOP NAV (Keeps bottom clear of host badges) ==================== */
         .mobile-nav {
-            position: fixed; bottom: 0; left: 0; right: 0;
-            background: var(--bg-card); border-top: 1px solid var(--border-color);
-            z-index: 40; display: flex; align-items: center; justify-content: space-around;
-            padding: 7px 4px; box-shadow: 0 -4px 15px rgba(0,0,0,0.05);
+            background: var(--bg-card);
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 6px 6px 7px;
+            gap: 3px;
         }
         .nav-btn-mobile {
-            display: flex; flex-direction: column; align-items: center; gap: 3px;
-            padding: 5px 8px; border-radius: 11px; color: var(--text-muted);
-            font-size: 11px; font-weight: 600;
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            padding: 6px 2px;
+            border-radius: 10px;
+            color: var(--text-muted);
+            font-size: 10px;
+            font-weight: 600;
+            white-space: nowrap;
         }
+        .nav-btn-mobile svg { width: 17px; height: 17px; }
         .nav-btn-mobile.active { color: var(--brand-600); background: var(--brand-50); }
 
         /* ==================== MODALS ==================== */
@@ -493,7 +750,7 @@
         <div class="brand-logo" style="width:54px; height:54px; border-radius:16px; margin-bottom:14px;">
             <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
         </div>
-        <h2 data-i18n="pinLockedTitle" style="font-size:20px; font-weight:700;">મારો હિસાબ લોક છે</h2>
+        <h2 data-i18n="pinLockedTitle" style="font-size:20px; font-weight:700;">Money_Tracker લોક છે</h2>
         <p id="pin-msg" data-i18n="pinEnterMsg" style="font-size:13px; color:#cbd5e1; margin-top:4px;">તમારો ૪-અંકનો PIN દાખલ કરો</p>
         <div class="pin-dots" id="pin-dots">
             <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
@@ -522,7 +779,7 @@
                     <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
                 </div>
                 <div>
-                    <h1 class="brand-title" data-i18n="appName">મારો હિસાબ Pro</h1>
+                    <h1 class="brand-title" data-i18n="appName">Money_Tracker</h1>
                     <p class="brand-sub"><span class="offline-dot"></span><span data-i18n="offlineTag">૧૦૦% ઓફલાઇન એપ</span></p>
                 </div>
             </div>
@@ -549,6 +806,30 @@
                 </button>
             </div>
         </div>
+
+        <!-- Mobile Top Nav -->
+        <nav class="mobile-nav">
+            <button type="button" onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn-mobile">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+                <span data-i18n="navDashboard">ડેશબોર્ડ</span>
+            </button>
+            <button type="button" onclick="switchTab('udhaar')" data-tab="udhaar" class="nav-btn-mobile">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
+                <span data-i18n="navUdhaarShort">ઉછીના</span>
+            </button>
+            <button type="button" onclick="switchTab('ipo')" data-tab="ipo" class="nav-btn-mobile">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                <span data-i18n="navIpoShort">IPO</span>
+            </button>
+            <button type="button" onclick="switchTab('accounts')" data-tab="accounts" class="nav-btn-mobile">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="12" x2="12" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>
+                <span data-i18n="navAccountsShort">બેંક/રોકાણ</span>
+            </button>
+            <button type="button" onclick="switchTab('transactions')" data-tab="transactions" class="nav-btn-mobile">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                <span data-i18n="navTxShort">આવક/ખર્ચ</span>
+            </button>
+        </nav>
     </header>
 
     <!-- ==================== MAIN CONTENT ==================== -->
@@ -787,30 +1068,6 @@
             <div id="tx-list" class="card tx-list"></div>
         </section>
     </main>
-
-    <!-- Mobile Bottom Nav -->
-    <nav class="mobile-nav">
-        <button type="button" onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn-mobile">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
-            <span data-i18n="navDashboard">ડેશબોર્ડ</span>
-        </button>
-        <button type="button" onclick="switchTab('udhaar')" data-tab="udhaar" class="nav-btn-mobile">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
-            <span data-i18n="navUdhaarShort">ઉછીના</span>
-        </button>
-        <button type="button" onclick="switchTab('ipo')" data-tab="ipo" class="nav-btn-mobile">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
-            <span data-i18n="navIpoShort">IPO</span>
-        </button>
-        <button type="button" onclick="switchTab('accounts')" data-tab="accounts" class="nav-btn-mobile">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="12" x2="12" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>
-            <span data-i18n="navAccountsShort">બેંક/રોકાણ</span>
-        </button>
-        <button type="button" onclick="switchTab('transactions')" data-tab="transactions" class="nav-btn-mobile">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-            <span data-i18n="navTxShort">આવક/ખર્ચ</span>
-        </button>
-    </nav>
 
     <!-- ==================== MODALS ==================== -->
 
@@ -1148,10 +1405,10 @@
         /* ==================== TRANSLATIONS (GUJARATI & ENGLISH) ==================== */
         const I18N = {
             gu: {
-                pageTitle: 'મારો હિસાબ Pro - ૧૦૦% ઓફલાઇન ફાઇનાન્સ ટ્રેકર',
-                appName: 'મારો હિસાબ Pro',
+                pageTitle: 'Money_Tracker - ૧૦૦% ઓફલાઇન ફાઇનાન્સ ટ્રેકર',
+                appName: 'Money_Tracker',
                 offlineTag: '૧૦૦% ઓફલાઇન એપ',
-                pinLockedTitle: 'મારો હિસાબ લોક છે',
+                pinLockedTitle: 'Money_Tracker લોક છે',
                 pinEnterMsg: 'તમારો ૪-અંકનો PIN દાખલ કરો',
                 pinWrongMsg: 'ખોટો PIN! ફરી પ્રયાસ કરો',
                 clearBtn: 'સાફ',
@@ -1384,10 +1641,10 @@
                 toastUpdated: 'ફેરફાર સેવ થઈ ગયો!'
             },
             en: {
-                pageTitle: 'My Hisab Pro - 100% Offline Finance Tracker',
-                appName: 'My Hisab Pro',
+                pageTitle: 'Money_Tracker - 100% Offline Finance Tracker',
+                appName: 'Money_Tracker',
                 offlineTag: '100% Offline App',
-                pinLockedTitle: 'My Hisab is Locked',
+                pinLockedTitle: 'Money_Tracker is Locked',
                 pinEnterMsg: 'Enter your 4-digit PIN',
                 pinWrongMsg: 'Wrong PIN! Try again',
                 clearBtn: 'Clear',
@@ -1636,12 +1893,14 @@
         };
 
         /* ==================== CONSTANTS & HELPERS ==================== */
+        // Kept unchanged so existing saved user data in localStorage stays completely safe!
         const STORAGE_KEY = 'maro_hisab_pro_v2';
         let privacyMode = false;
         let udhaarFilter = 'all';
         let ipoFilter = 'all';
         let txTypeFilter = 'all';
         let enteredPin = '';
+        let renderedContactsCache = [];
 
         const EXPENSE_CATS = ['ખાવાનું', 'મુસાફરી/પેટ્રોલ', 'શોપિંગ', 'બિલ/રિચાર્જ', 'મેડિકલ', 'અન્ય'];
         const INCOME_CATS = ['પગાર (Salary)', 'બિઝનેસ', 'વ્યાજ/ડિવિડન્ડ', 'ફ્રીલાન્સ', 'અન્ય આવક'];
@@ -2151,7 +2410,6 @@
                 );
             }
 
-            // Active items first, sorted by Given Date ascending (e.g., Dec before Jan)
             items.sort((a, b) => Number(a.settled) - Number(b.settled) || (a.date || '').localeCompare(b.date || ''));
 
             const container = document.getElementById('udhaar-list');
@@ -2267,7 +2525,6 @@
             document.getElementById('ipo-active-count').textContent = `${activeIpos.length} ${t('ipoActiveCountSuffix')}`;
             document.getElementById('ipo-zero-count').textContent = zeroIpos.length;
 
-            // Person-wise pending balance chips
             const byPerson = {};
             activeIpos.forEach(i => {
                 byPerson[i.person] = (byPerson[i.person] || 0) + Number(i.amount);
@@ -2296,7 +2553,6 @@
                 );
             }
 
-            // Active first, then newest given date
             items.sort((a, b) => {
                 const aAct = a.status === 'active' ? 0 : 1;
                 const bAct = b.status === 'active' ? 0 : 1;
@@ -2472,12 +2728,10 @@
             const newAmt = Number(document.getElementById('ipo-reinvest-amount').value);
             const newDate = document.getElementById('ipo-reinvest-date').value;
 
-            // Zero out old IPO
             oldItem.status = 'reinvested';
             oldItem.returnDate = newDate;
             oldItem.reinvestedTo = newIpoName;
 
-            // Create new active IPO entry for the same person
             state.ipos.unshift({
                 id: 'ipo_' + Date.now(),
                 person: oldItem.person,
@@ -2519,7 +2773,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `maro-hisab-ipo-${getTodayISO()}.csv`;
+            a.download = `Money_Tracker-ipo-${getTodayISO()}.csv`;
             a.click();
             URL.revokeObjectURL(url);
             showToast(t('toastCsvDone'));
@@ -2781,20 +3035,20 @@
 
         function renderContactsModal() {
             const q = (document.getElementById('contact-search').value || '').toLowerCase().trim();
-            const list = (state.contacts || [])
+            renderedContactsCache = (state.contacts || [])
                 .filter(c => !q || c.name.toLowerCase().includes(q) || String(c.phone).includes(q))
                 .sort((a, b) => a.name.localeCompare(b.name));
 
             const container = document.getElementById('contacts-modal-list');
-            if (list.length === 0) {
+            if (renderedContactsCache.length === 0) {
                 container.innerHTML = `<div class="empty-state" style="padding:18px 10px;">${t('noContactsSaved')}</div>`;
                 return;
             }
 
-            container.innerHTML = list.map(c => `
-                <button type="button" onclick="selectSavedContact('${escapeHTML(c.name).replace(/'/g, "\\'")}', '${escapeHTML(c.phone)}')" class="alert-row" style="width:100%; text-align:left; cursor:pointer;">
+            container.innerHTML = renderedContactsCache.map((c, idx) => `
+                <button type="button" onclick="selectSavedContactByIdx(${idx})" class="alert-row" style="width:100%; text-align:left; cursor:pointer;">
                     <div class="row-left">
-                        <div class="avatar-circle bg-blue-soft" style="font-weight:700;">${escapeHTML(c.name.charAt(0).toUpperCase())}</div>
+                        <div class="avatar-circle bg-blue-soft">${escapeHTML(c.name.charAt(0).toUpperCase())}</div>
                         <div style="min-width:0;">
                             <p class="item-title truncate">${escapeHTML(c.name)}</p>
                             <p class="item-meta">${escapeHTML(c.phone)}</p>
@@ -2803,6 +3057,12 @@
                     <span class="badge badge-emerald">+</span>
                 </button>
             `).join('');
+        }
+
+        function selectSavedContactByIdx(idx) {
+            const c = renderedContactsCache[idx];
+            if (!c) return;
+            selectSavedContact(c.name, c.phone);
         }
 
         function selectSavedContact(name, phone) {
@@ -2980,14 +3240,12 @@
             if (editId) {
                 const existing = state.transactions.find(item => item.id === editId);
                 if (existing) {
-                    // Reverse old bank balance effect first
                     if (existing.accountId) {
                         const oldBank = state.accounts.find(a => a.id === existing.accountId);
                         if (oldBank) {
                             oldBank.balance = Number(oldBank.balance) + (existing.type === 'income' ? -Number(existing.amount) : Number(existing.amount));
                         }
                     }
-                    // Apply new bank balance effect
                     if (accountId) {
                         const newBank = state.accounts.find(a => a.id === accountId);
                         if (newBank) {
@@ -3043,7 +3301,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `maro-hisab-${monthVal}.csv`;
+            a.download = `Money_Tracker-${monthVal}.csv`;
             a.click();
             URL.revokeObjectURL(url);
             showToast(t('toastCsvDone'));
@@ -3054,7 +3312,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `maro-hisab-backup-${getTodayISO()}.json`;
+            a.download = `Money_Tracker-backup-${getTodayISO()}.json`;
             a.click();
             URL.revokeObjectURL(url);
             closeModal('modal-settings');
